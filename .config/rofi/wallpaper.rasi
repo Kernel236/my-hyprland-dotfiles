@@ -1,6 +1,6 @@
-/* wallpaper.rasi — galleria picker per rofi-wallpaper.
- * Layout: 6 colonne × 2 righe, thumbnail orizzontali.
- * Non importa launcher.rasi: usa solo colors.rasi per la palette.
+/* wallpaper.rasi — picker gallery for rofi-wallpaper.
+ * Layout: 6 columns × 2 rows, horizontal thumbnails.
+ * Does not import launcher.rasi: uses only colors.rasi for the palette.
  */
 
 @import "colors.rasi"
@@ -45,13 +45,13 @@ prompt {
 }
 
 entry {
-    placeholder:       "🖼️  Cerca wallpaper…";
+    placeholder:       "🖼️  Search wallpapers…";
     placeholder-color: @fg-dim;
     text-color:        @fg;
     cursor:            text;
 }
 
-/* ---- Galleria thumbnail ---- */
+/* ---- Thumbnail gallery ---- */
 listview {
     columns:          6;
     lines:            2;
@@ -66,7 +66,7 @@ listview {
     background-color: transparent;
 }
 
-/* ---- Singola voce (thumbnail sopra, nome sotto) ---- */
+/* ---- Single entry (thumbnail above, name below) ---- */
 element {
     orientation:      vertical;
     padding:          6px;
@@ -86,7 +86,7 @@ element selected.normal {
     border-color:     @accent;
 }
 
-/* Thumbnail: path assoluto passato come icon → rofi lo renderizza come immagine */
+/* Thumbnail: absolute path passed as icon → rofi renders it as an image */
 element-icon {
     size:             20%;
     background-color: transparent;

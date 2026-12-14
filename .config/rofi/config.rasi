@@ -1,10 +1,10 @@
-/* config.rasi — logica rofi (modi, plugin, behavior).
- * Layout visivo: launcher.rasi (importato qui sotto).
- * Power menu: lanciato separatamente con -theme powermenu.rasi via rofi-power.
+/* config.rasi — rofi logic (modes, plugins, behavior).
+ * Visual layout: launcher.rasi (imported below).
+ * Power menu: launched separately with -theme powermenu.rasi via rofi-power.
  */
 
 configuration {
-    /* path assoluto: Hyprland non eredita ~/.local/bin nel PATH */
+    /* absolute path: Hyprland does not inherit ~/.local/bin in PATH */
     modi: "drun,window,clipboard:/home/kernel_x23_6/.local/bin/rofi-clipboard,emoji,calc";
 
     /* drun behavior */
@@ -21,7 +21,7 @@ configuration {
     sorting-method: "fzf";
     case-sensitive: false;
 
-    /* sidebar icons — solo glifo, nessun testo (tab verticali) */
+    /* sidebar icons — glyph only, no text (vertical tabs) */
     display-drun:      "󰀻";   /* mdi-apps */
     display-window:    "󰖯";   /* mdi-window-maximize */
     display-clipboard: "󰅇";   /* mdi-clipboard-text */
@@ -32,10 +32,10 @@ configuration {
     me-select-entry:   "MouseSecondary";
     me-accept-entry:   "MousePrimary";
 
-    /* terminal usato per app TerminalEmulator=true */
+    /* terminal used for apps with TerminalEmulator=true */
     terminal: "kitty";
 
-    /* keybind interni utili */
+    /* useful built-in keybinds */
     kb-mode-next:     "Shift+Right,Control+Tab";
     kb-mode-previous: "Shift+Left,Control+ISO_Left_Tab";
     kb-cancel:        "Escape";
