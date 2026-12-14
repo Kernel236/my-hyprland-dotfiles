@@ -4,7 +4,7 @@
 [![Stars](https://img.shields.io/github/stars/Kernel236/my-hyprland-dotfiles?label=thanks%20for%20the%20%E2%AD%90&color=grey)](https://github.com/Kernel236/my-hyprland-dotfiles/stargazers)
 [![Made with love](https://img.shields.io/badge/made%20with-%E2%9D%A4-red)](https://github.com/Kernel236/my-hyprland-dotfiles)
 
-Hyprland rice for Arch Linux with a dual-theme system: **Catppuccin Macchiato** for daily use and **red-on-black**, for when the mood calls for it. Theme switching is live with one click in the bar or a keyboard shortcut, and every component updates without restarting anything.
+Hyprland rice for Arch Linux with a dual-theme system: **Catppuccin Macchiato** for daily use and **red-on-black** for when the mood calls for it. Theme switching is live with one click in the bar or a keyboard shortcut, and every component updates without restarting anything.
 
 The goal is a Hyprland setup that is ready for daily use out of a fresh Arch install. The architecture is modular without becoming overly complex: no config overrides, no duplicate files, and no need to rebuild everything just to customize it. 
 It sits between a minimal base dotfile and a fully-featured rice like the most popular ones. Almost every config file includes inline comments pulled from the official documentation, so experimenting with options is quick and low-friction.
@@ -67,7 +67,7 @@ Full workflow demo on r/unixporn: [My first Hyprland full dual setup, no preconf
 
 **Font:** JetBrainsMono Nerd Font  
 **Icons:** Tela-circle-dracula — `yay -S tela-circle-icon-theme-dracula-git`  
-**GTK theme:** Catppuccin Macchiato — `yay -S catppuccin-gtk-theme-mocha`
+**GTK theme:** Catppuccin Mocha (closest GTK build to Macchiato) — `yay -S catppuccin-gtk-theme-mocha`
 
 ---
 
@@ -88,15 +88,16 @@ Full workflow demo on r/unixporn: [My first Hyprland full dual setup, no preconf
 
    The installer will:
    - Check and install missing packages via `yay`
-   - Ask whether to install optional components: **Kitty**, **Zsh + Oh My Zsh**, **Neovim**. Answering `n` skips the packages and the symlink for that component
+   - Ask whether to install optional components: **Kitty** (with yazi), **Zsh + Oh My Zsh**, **Neovim**, **extras**. Answering `n` skips the packages and the symlink for that component
    - Create symlinks from `~/.config/` into the repo
    - Copy wallpapers and assets to `~/.config/assets`
    - Initialize the macchiato theme
 
-3. Log out and back in, then start Hyprland:
+3. Log out and back in, then start Hyprland from a TTY:
    ```bash
    uwsm start hyprland
    ```
+   Or use SDDM: the installer installs it but does not enable it. Run `sudo systemctl enable sddm`, reboot, and pick the uwsm-managed Hyprland session.
 
 Any future edit to the repo is reflected immediately. Symlinks keep `~/.config/` in sync with the repo.
 
@@ -133,14 +134,16 @@ yay -Rns hyprland uwsm xdg-desktop-portal-hyprland
 
 ## Theme switching
 
-Switch theme from the bar (click the theme indicator) or directly from a terminal:
+Switch theme from the bar (click the theme indicator), with `Super + Shift + I` (matrix) / `Super + Ctrl + I` (macchiato), or from a terminal:
 
 ```bash
 ~/.config/waybar/scripts/theme-switch.sh macchiato
 ~/.config/waybar/scripts/theme-switch.sh matrix
 ```
 
-The script swaps symlinks for Hyprland, Waybar, Kitty, swaync, Rofi, Fastfetch, and hyprlock simultaneously. No restart needed.
+The script swaps symlinks for Hyprland, Waybar, Kitty, swaync, Rofi, Fastfetch, and hyprlock simultaneously, then sets a random wallpaper from the theme's folder. No restart needed.
+
+The files it writes (`hypr/theme.lua`, `waybar/theme.css`, `rofi/colors.rasi`, ...) are runtime state and are listed in `.gitignore`, so switching themes never shows up as a git change.
 
 ---
 
@@ -164,7 +167,7 @@ Config lives in `.config/nvim/` and is symlinked to `~/.config/nvim` by the inst
 
 Remove the languages you do not use.
 
-**Plugins:** Telescope, nvim-treesitter, nvim-cmp + LuaSnip, lualine, indent-blankline, nvim-autopairs, nvim-surround, catppuccin
+**Plugins:** Telescope, nvim-tree, nvim-treesitter, Mason, nvim-cmp + LuaSnip, lualine, indent-blankline, nvim-autopairs, nvim-surround, catppuccin
 
 **Theme:** Catppuccin Macchiato with transparent background. Opacity and blur are managed by Hyprland on the Kitty window.
 
@@ -194,7 +197,7 @@ A cheatsheet overlay is available at any time with `Super + I`. All bindings are
 ```
 my-hyprland-dotfiles/
 ├── .config/                mirrors ~/.config/ - each subdirectory is symlinked by install.sh
-│   ├── hypr/               Hyprland config (Lua), hypridle, hyprlock, scripts, themes
+│   ├── hypr/               Hyprland config (Lua): conf/ modules, scripts/ (OSD, toggles, keybind help), themes/ (incl. hyprlock)
 │   ├── waybar/             bar config, per-module CSS, scripts, themes
 │   ├── kitty/              terminal config and themes
 │   ├── swaync/             notification center config and themes
@@ -202,14 +205,15 @@ my-hyprland-dotfiles/
 │   ├── fastfetch/          per-theme fetch configs
 │   ├── wlogout/            logout screen layout and icons
 │   ├── btop/               system monitor config
+│   ├── yazi/               terminal file manager config
 │   └── nvim/               Neovim config (lazy.nvim, LSP, Treesitter, catppuccin)
 ├── .zshrc                  Zsh config (Oh My Zsh, powerlevel10k, autosuggestions)
 ├── .local/
 │   └── bin/                rofi-launcher, rofi-wallpaper, rofi-clipboard
-├── assets/                 wallpapers, icon pack archive, GTK theme archive
-├── screenshots/            preview GIFs for the README
+├── assets/                 wallpapers (whitehat/, blackhat/) and wlogout icons, copied to ~/.config/assets
+├── screenshots/            preview GIF and screenshots for the README
 ├── packages-core.txt       required packages (always installed)
-├── packages-optional.txt   optional packages (Kitty, Zsh, Neovim - installer asks)
+├── packages-optional.txt   optional packages (Kitty, Zsh, Neovim, extras - installer asks)
 ├── install.sh              installer - symlinks, packages, optional components
 ├── uninstall.sh            uninstaller - removes symlinks, assets, packages
 ├── README.md
