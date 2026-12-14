@@ -3,7 +3,7 @@
 # Passes all arguments to rofi unchanged, so it fully replaces
 # the rofi binary in keybinds without changing the logic of any call.
 
-WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/sfondi")
+WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/whitehat")
 CURRENT_LINK="$HOME/.config/rofi/.current_wallpaper"
 
 target=$(find "$WALL_DIR" -maxdepth 1 -type f \

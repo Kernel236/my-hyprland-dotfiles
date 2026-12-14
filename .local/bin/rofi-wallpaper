@@ -8,7 +8,7 @@
 
 set -euo pipefail
 
-WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/sfondi")
+WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/whitehat")
 CURRENT_LINK="$HOME/.config/rofi/.current_wallpaper"
 THEME="$HOME/.config/rofi/wallpaper.rasi"
 
