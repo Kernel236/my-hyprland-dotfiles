@@ -19,7 +19,7 @@ zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 setopt nocaseglob nocasematch
 
-# Colori per ls / grep / diff (popola LS_COLORS e abilita --color=auto)
+# Colors for ls / grep / diff (populates LS_COLORS and enables --color=auto)
 eval "$(dircolors -b)"
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
@@ -39,7 +39,7 @@ bindkey '^[[B' down-line-or-beginning-search
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#005500'
 
-# Syntax highlighting (deve stare per ultimo)
+# Syntax highlighting (must stay last)
 [[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
   source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
