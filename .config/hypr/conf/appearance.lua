@@ -5,22 +5,22 @@
 dofile(os.getenv("HOME") .. "/.config/hypr/theme.lua")
 
 -- ── Layer rules ───────────────────────────────────────────────────────────────
--- Sintassi: hl.layer_rule({ match = { namespace = "nome" }, opzione = valore })
+-- Syntax: hl.layer_rule({ match = { namespace = "name" }, option = value })
 --
--- match può usare:
---   namespace = "stringa"   namespace della surface (vedi: hyprctl layers)
---   output    = "DP-1"      monitor specifico
+-- match can use:
+--   namespace = "stringa"   surface namespace (see: hyprctl layers)
+--   output    = "DP-1"      specific monitor
 --
--- Opzioni disponibili:
---   blur      = true/false   applica blur allo sfondo della surface
---   animation = "fade"       animazione: "fade" | "slide" | "slidevert" | "popin"
---   noanim    = true         disabilita animazione per questa surface
---   ignorealpha = 0.5        non applica blur sotto pixel con alpha < valore
---   xray      = true         blur vede attraverso layer trasparenti sopra
+-- Available options:
+--   blur      = true/false   apply blur to the surface background
+--   animation = "fade"       animation: "fade" | "slide" | "slidevert" | "popin"
+--   noanim    = true         disable animation for this surface
+--   ignorealpha = 0.5        no blur under pixels with alpha < value
+--   xray      = true         blur sees through transparent layers above
 --
--- NOTA: swaync-notification-window (popup OSD) escluso intenzionalmente —
--- in Hyprland 0.55+ il blur si applica all'intera area inclusi pixel trasparenti,
--- causando una striscia verticale blur larga quanto la notifica su tutto lo schermo
+-- NOTE: swaync-notification-window (OSD popup) intentionally excluded —
+-- in Hyprland 0.55+ blur applies to the whole area including transparent pixels,
+-- causing a vertical blur strip as wide as the notification across the whole screen
 hl.layer_rule({ match = { namespace = "rofi"                  }, blur = true, animation = "fade" })
 --hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true, animation = "fade" })
 hl.layer_rule({ match = { namespace = "wlogout"               }, blur = true, animation = "fade" })

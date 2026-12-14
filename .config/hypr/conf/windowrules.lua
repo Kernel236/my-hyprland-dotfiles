@@ -1,31 +1,31 @@
 -- hyprland/conf/windowrules.lua
 --
--- Sintassi: hl.window_rule({ name = "id", match = { ... }, opzione = valore })
+-- Syntax: hl.window_rule({ name = "id", match = { ... }, option = value })
 --
--- match — criteri (tutti devono essere soddisfatti):
---   class      = "regex"    classe della finestra  (hyprctl clients → "class")
---   title      = "regex"    titolo della finestra  (hyprctl clients → "title")
---   xwayland   = true/false finestra XWayland
---   float      = true/false finestra floating
---   fullscreen = true/false finestra fullscreen
---   modal      = true/false dialogo modale
---   pin        = true/false finestra pinnata
+-- match — criteria (all must be satisfied):
+--   class      = "regex"    window class        (hyprctl clients → "class")
+--   title      = "regex"    window title        (hyprctl clients → "title")
+--   xwayland   = true/false XWayland window
+--   float      = true/false floating window
+--   fullscreen = true/false fullscreen window
+--   modal      = true/false modal dialog
+--   pin        = true/false pinned window
 --
--- Azioni disponibili:
---   float      = true            forza floating
---   tile       = true            forza tiled
---   fullscreen = true            forza fullscreen
---   center     = true            centra la finestra
---   size       = { w, h }        dimensione in px
---   move       = "x y"           posizione (px o %, "monitor_h-120" per bordi)
---   pin        = true            pinna la finestra (visibile su tutti i workspace)
---   no_focus   = true            non riceve focus automatico
---   no_max_size = true           ignora la dimensione massima dichiarata dall'app
---   min_size   = { w, h }        dimensione minima
---   opacity    = 0.9             opacità (o { active=1.0, inactive=0.8 })
---   workspace  = "n"             apre su workspace specifico
---   monitor    = "DP-1"          apre su monitor specifico
---   suppress_event = "maximize"  blocca eventi specifici dall'app
+-- Available actions:
+--   float      = true            force floating
+--   tile       = true            force tiled
+--   fullscreen = true            force fullscreen
+--   center     = true            center the window
+--   size       = { w, h }        size in px
+--   move       = "x y"           position (px or %, "monitor_h-120" for edges)
+--   pin        = true            pin the window (visible on all workspaces)
+--   no_focus   = true            does not receive automatic focus
+--   no_max_size = true           ignore the max size declared by the app
+--   min_size   = { w, h }        minimum size
+--   opacity    = 0.9             opacity (or { active=1.0, inactive=0.8 })
+--   workspace  = "n"             opens on a specific workspace
+--   monitor    = "DP-1"          opens on a specific monitor
+--   suppress_event = "maximize"  block specific events from the app
 
 -- Suppress maximize requests from all windows
 hl.window_rule({
