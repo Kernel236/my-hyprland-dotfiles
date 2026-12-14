@@ -1,6 +1,6 @@
 #!/bin/bash
-# Mostra VPN IP se attiva, altrimenti LAN IP dell'interfaccia di default.
-# Interfacce VPN riconosciute: tun*, wg*, proton*
+# Shows the VPN IP if active, otherwise the LAN IP of the default interface.
+# Recognized VPN interfaces: tun*, wg*, proton*
 vpn_iface=$(ip -o link show 2>/dev/null \
   | awk -F': ' '/: (tun|wg|proton)/{print $2}' | head -1)
 vpn_ip=""

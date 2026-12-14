@@ -133,7 +133,7 @@
     "on-click": "swaync-client -t -sw",
     "on-click-right": "swaync-client -d -sw",
     "return-type": "json",
-    "tooltip-format": "Notifiche: {}\nLeft: apri · Right: DND",
+    "tooltip-format": "Notifications: {}\nLeft: open · Right: DND",
     "escape": true
   },
 
@@ -234,7 +234,7 @@
     "tooltip-format": "{capacity}% ({timeTo})"
   },
 
-  // ─── STATUS (visibili solo se rilevanti) ──────────────────────────────
+  // ─── STATUS (visible only when relevant) ──────────────────────────────
   "privacy": {
     "icon-size": 14,
     "transition-duration": 250,
@@ -267,7 +267,7 @@
     "on-click": "~/.config/waybar/scripts/idle-toggle.sh",
     "signal": 8,
     "tooltip": true,
-    "tooltip-format": "Idle inhibitor — ☕ attivo (schermo non si blocca) · 󰒲 disattivo"
+    "tooltip-format": "Idle inhibitor — ☕ active (screen does not lock) · 󰒲 inactive"
   },
 
   "custom/weather": {

@@ -20,7 +20,7 @@
 
 #idle_inhibitor {
   color: @text-dim;
-  /* background: @pill-bg ereditato da _base.css */
+  /* background: @pill-bg inherited from _base.css */
   padding: 2px 6px;
   opacity: 0.55;
 }

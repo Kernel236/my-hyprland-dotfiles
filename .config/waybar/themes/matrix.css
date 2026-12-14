@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────
    Theme — Matrix / BlackArch Red
-   Palette: rosso su nero, gerarchia 5 livelli.
-   Per cambiare tema: ln -sf themes/matrix.css theme.css + killall -SIGUSR2 waybar
+   Palette: red on black, 5-level hierarchy.
+   To change theme: ln -sf themes/matrix.css theme.css + killall -SIGUSR2 waybar
    ───────────────────────────────────────────────────────── */
 
 /* ── Palette ── */

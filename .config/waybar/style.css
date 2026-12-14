@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════════
    Waybar style — entry point
-   Tema: theme.css (symlink → themes/macchiato.css)
-   Per cambiare tema: ln -sf themes/X.css theme.css && killall -SIGUSR2 waybar
+   Theme: theme.css (symlink → themes/macchiato.css)
+   To change theme: ln -sf themes/X.css theme.css && killall -SIGUSR2 waybar
    ═══════════════════════════════════════════════════════════════════════ */
 
 @import url("theme.css");
