@@ -1,6 +1,6 @@
 /* wlogout — Catppuccin Macchiato
- * border: 2px solid transparent → mantiene il box model GTK intatto
- * ma non mostra mai nessun bordo visibile.
+ * border: 2px solid transparent → keeps the GTK box model intact
+ * but never shows a visible border.
  */
 
 * {
@@ -44,7 +44,7 @@ button span {
     font-size: 0pt;
 }
 
-/* ---- Voci: icone default wlogout ---- */
+/* ---- Entries: default wlogout icons ---- */
 #lock {
     background-image: image(url("./icons/default/lock.png"));
 }
