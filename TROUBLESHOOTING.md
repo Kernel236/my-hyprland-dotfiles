@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Common issues and fixes after installing this rice. These are problems encountered during real configuration - if you run into something not covered here, open an issue.
+Common issues and fixes after installing this rice. These are problems encountered during real configuration. If you run into something not covered here, open an issue.
 
 ---
 
@@ -37,8 +37,10 @@ Common causes:
 Check the Hyprland log for the exact error:
 
 ```bash
-cat /tmp/hypr/$(ls -t /tmp/hypr | head -1)/hyprland.log | tail -50
+tail -50 "$XDG_RUNTIME_DIR"/hypr/*/hyprland.log
 ```
+
+For the previous (crashed) session, use `journalctl --user -b -u 'wayland-wm@*'` since Hyprland runs as a uwsm-managed unit.
 
 ---
 
@@ -52,7 +54,7 @@ waybar 2>&1 | head -30
 
 Common causes:
 
-- **JSON syntax error in config** - validate with: `jq . ~/.config/waybar/config.jsonc`
+- **Syntax error in config** - `config.jsonc` allows comments, so `jq` will reject it. Run `waybar -l debug` and read the first parse error instead.
 - **Missing module binary** - e.g. `grimblast`, `cliphist`, `wl-paste` not installed. Check `packages-core.txt`.
 - **Wrong Hyprland IPC socket** - make sure `HYPRLAND_INSTANCE_SIGNATURE` is set in the environment. It is set automatically by uwsm.
 
@@ -60,18 +62,13 @@ Common causes:
 
 ## Rofi does not open
 
-Check that `rofi` (Wayland fork) is installed and not the X11 version:
+Since rofi 2.0 the official `rofi` package has native Wayland support, and the old `rofi-wayland` fork is no longer needed. Check the version:
 
 ```bash
 rofi -version
 ```
 
-It should print `wayland` in the build flags. If not, remove the X11 package and install the correct one:
-
-```bash
-yay -Rns rofi
-yay -S rofi-wayland
-```
+If it is older than 2.0, update the system (`yay -Syu`). If an old `rofi-wayland` AUR build is still installed, replace it with `yay -S rofi`.
 
 ---
 
@@ -141,10 +138,10 @@ Inside Neovim, run `:Mason` to check server status and `:MasonInstall <server>` 
 
 ## Uninstaller leaves something behind
 
-`uninstall.sh` only removes symlinks that point into the repo. If a config directory was backed up (e.g. `~/.config/hypr.bak`) during install, remove it manually:
+`uninstall.sh` only removes symlinks that point into the repo. When the installer finds an existing real file or directory, it renames it to `<name>.bak` (for example `~/.config/hypr.bak` or `~/.local/bin/rofi-launcher.bak`). Restore or delete those backups manually:
 
 ```bash
-rm -rf ~/.config/hypr.bak
+find ~/.config ~/.local/bin ~ -maxdepth 1 -name '*.bak'
 ```
 
 The uninstaller does not touch `~/.p10k.zsh` or any file not created by the installer.
