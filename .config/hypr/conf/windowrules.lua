@@ -86,9 +86,11 @@ hl.window_rule({
 })
 
 -- Spotify: floating, comfortable size
+-- Class is "Spotify" under XWayland and "spotify" as a native Wayland app
+-- (see .config/spotify-launcher.conf).
 hl.window_rule({
     name   = "spotify-float",
-    match  = { class = "^(Spotify)$" },
+    match  = { class = "^([Ss]potify)$" },
     float  = true,
     size   = { 1100, 720 },
     center = true,
