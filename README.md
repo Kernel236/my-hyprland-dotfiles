@@ -122,7 +122,7 @@ What it removes:
 - `~/.zshrc` symlink, `~/.oh-my-zsh`, restores default shell to bash
 
 What it keeps:
-- `sddm`, `hyprland`, `uwsm`, `kitty`, `yay`, `pacman-contrib`, so the system stays bootable
+- `sddm`, `hyprland`, `uwsm`, `kitty`, `yay`, `git`, `pacman-contrib`, so the system stays bootable (git is required by yay)
 
 Packages from packages-core.txt and packages-optional.txt are listed before removal and require a second confirmation. Once you install another DE you can cleanly remove Hyprland with:
 
