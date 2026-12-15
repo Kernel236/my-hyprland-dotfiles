@@ -152,11 +152,12 @@
       "mode-mon-col": 3,
       "on-scroll": 1,
       "on-click-right": "mode",
+      // No hardcoded colors: the tooltip text color comes from the active
+      // theme's CSS, so the calendar fits both macchiato and matrix.
       "format": {
-        "months":   "<span color='#c6a0f6'><b>{}</b></span>",
-        "weekdays": "<span color='#a5adcb'><b>{}</b></span>",
-        "today":    "<span color='#f5bde6'><b>{}</b></span>",
-        "days":     "<span color='#cad3f5'>{}</span>"
+        "months":   "<b>{}</b>",
+        "weekdays": "<b>{}</b>",
+        "today":    "<b><u>{}</u></b>"
       }
     }
   },
