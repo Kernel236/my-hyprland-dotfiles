@@ -29,6 +29,10 @@ return {
       -- Installs only what is missing; runs asynchronously, no-op when up to date
       require("nvim-treesitter").install(parsers)
 
+      -- Compose files get the "yaml.docker-compose" filetype (see lsp.lua):
+      -- highlight them with the yaml parser
+      vim.treesitter.language.register("yaml", "yaml.docker-compose")
+
       vim.api.nvim_create_autocmd("FileType", {
         group = vim.api.nvim_create_augroup("treesitter-start", { clear = true }),
         callback = function(ev)
