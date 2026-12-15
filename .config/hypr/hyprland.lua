@@ -14,14 +14,9 @@ hl.monitor({ output = "",      mode = "preferred", position = "auto",       scal
 ---- MY PROGRAMS ----
 ----------------------
 
-local home        = os.getenv("HOME")
-local terminal    = "kitty"
-local fileManager = "yazi"
-local menu        = home .. "/.local/bin/rofi-launcher -show drun -modi 'drun,window,clipboard:" .. home .. "/.local/bin/rofi-clipboard'"
-local browser     = "firefox"
-local notes       = "obsidian"
-local editor      = "code"
-local colorPicker = "hyprpicker"
+-- Default apps (terminal, browser, editor, launcher...) are defined at the top
+-- of conf/keybinds.lua, where they are used. Lua `local` variables are not
+-- shared between files, so defining them here would have no effect.
 
 
 --------------------------------
