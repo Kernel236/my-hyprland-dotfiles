@@ -171,3 +171,10 @@ hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/
 -- Theme switch
 hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd(home .. "/.config/waybar/scripts/theme-switch.sh matrix"))
 hl.bind(mainMod .. " + CTRL + I",  hl.dsp.exec_cmd(home .. "/.config/waybar/scripts/theme-switch.sh macchiato"))
+
+-- ── Window groups / tabs (reference, disabled) ───────────────────────────────
+-- A group stacks windows in one tile with a tab bar (groupbar) on top.
+-- hl.bind(mainMod .. " + G",           hl.dsp.group.toggle())         -- make/dissolve a group
+-- hl.bind(mainMod .. " + ALT + Tab",   hl.dsp.group.next())           -- next tab
+-- hl.bind(mainMod .. " + SHIFT + G",   hl.dsp.group.lock_active())    -- lock: no windows in/out
+-- Look of the tab bar: hl.config({ group = { groupbar = { font_size = 10, height = 14 } } })

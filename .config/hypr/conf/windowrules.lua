@@ -189,3 +189,19 @@ hl.window_rule({
     match        = { class = ".*" },
     idle_inhibit = "fullscreen",
 })
+
+-- ── Workspace rules (reference, disabled) ────────────────────────────────────
+-- hl.workspace_rule({ workspace = "<selector>", option = value })
+-- Selectors: "1", "name:web", "special:scratch", "w[tv1]" (1 tiled visible
+-- window), "f[1]" (fullscreen), "m[DP-1]" (on a monitor), combinable.
+-- Options: gaps_in, gaps_out, border_size, no_border, no_rounding, decorate,
+--          layout ("dwindle" | "master" | "scrolling" | "monocle"), monitor,
+--          default, default_name, persistent, on_created_empty, ...
+--
+-- "Smart gaps": no gaps and no border when a workspace has a single window
+-- hl.workspace_rule({ workspace = "w[tv1]s[false]", gaps_out = 0, gaps_in = 0 })
+-- hl.workspace_rule({ workspace = "f[1]s[false]",   gaps_out = 0, gaps_in = 0 })
+-- hl.window_rule({ match = { float = false, workspace = "w[tv1]s[false]" }, border_size = 0 })
+--
+-- Pin workspaces to a monitor (for a future dual-monitor setup):
+-- hl.workspace_rule({ workspace = "1", monitor = "DP-1", default = true })

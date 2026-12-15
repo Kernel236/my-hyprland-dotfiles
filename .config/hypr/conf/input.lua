@@ -49,6 +49,15 @@ hl.gesture({
     action    = "workspace",
 })
 
+-- Workspace swipe tuning (reference):
+-- hl.config({ gestures = {
+--     workspace_swipe_distance      = 300,   -- px of swipe for a full switch
+--     workspace_swipe_cancel_ratio  = 0.5,   -- how far to swipe before it commits
+--     workspace_swipe_create_new    = true,  -- swiping past the last one creates a new workspace
+--     workspace_swipe_forever       = false, -- keep going past neighbours in one swipe
+--     workspace_swipe_invert        = true,
+-- } })
+
 -- ── Specific device ──────────────────────────────────────────────────────────
 -- Per-device overrides (any input option). Find the name with: hyprctl devices
 -- Example, a fast gaming mouse:

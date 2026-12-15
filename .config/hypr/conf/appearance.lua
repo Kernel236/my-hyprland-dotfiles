@@ -28,3 +28,24 @@ dofile(os.getenv("HOME") .. "/.config/hypr/theme.lua")
 hl.layer_rule({ match = { namespace = "rofi"                  }, blur = true, animation = "fade" })
 --hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true, animation = "fade" })
 hl.layer_rule({ match = { namespace = "wlogout"               }, blur = true, animation = "fade" })
+
+-- ── Optional decoration (reference, disabled) ────────────────────────────────
+-- Loaded after the theme, so anything enabled here overrides both themes.
+--
+-- Shadows under windows (costs some GPU, nice with gaps and rounding):
+-- hl.config({ decoration = { shadow = {
+--     enabled      = true,
+--     range        = 12,           -- shadow size (px)
+--     render_power = 3,            -- falloff 1-4 (higher = sharper edge)
+--     color        = "rgba(1a1a1aee)",
+--     -- color_inactive = "rgba(1a1a1a77)",
+--     -- offset = { 0, 4 },        -- move the shadow (x, y)
+-- } } })
+--
+-- Dim inactive windows (an alternative to inactive_opacity, keeps them opaque):
+-- hl.config({ decoration = {
+--     dim_inactive = true,
+--     dim_strength = 0.15,         -- 0.0-1.0
+--     -- dim_special = 0.3,        -- dim the workspace behind a special workspace
+--     -- dim_modal   = true,       -- dim the parent of a modal dialog
+-- } })
