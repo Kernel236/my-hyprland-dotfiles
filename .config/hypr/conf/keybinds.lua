@@ -10,7 +10,9 @@ local notes       = "obsidian"
 local editor      = "code"
 local editorAlt   = "subl"
 local colorPicker = "hyprpicker"
-local menu        = home .. "/.local/bin/rofi-launcher -show drun -modi 'drun,window,clipboard:" .. home .. "/.local/bin/rofi-clipboard'"
+local rofiModes   = "'drun,window,clipboard:" .. home .. "/.local/bin/rofi-clipboard'"
+local menu        = home .. "/.local/bin/rofi-launcher -show drun -modi " .. rofiModes
+local clipboard   = home .. "/.local/bin/rofi-launcher -show clipboard -modi " .. rofiModes
 
 -- App launches
 hl.bind(mainMod .. " + T",           hl.dsp.exec_cmd(terminal))
@@ -21,6 +23,7 @@ hl.bind(mainMod .. " + V",           hl.dsp.exec_cmd(editor))
 hl.bind(mainMod .. " + ALT + V",     hl.dsp.exec_cmd(editorAlt))
 hl.bind(mainMod .. " + F",           hl.dsp.exec_cmd(terminal .. " " .. fileManager))
 hl.bind(mainMod .. " + A",           hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + C",           hl.dsp.exec_cmd(clipboard))   -- clipboard history (same rofi, opens on the clipboard tab)
 hl.bind(mainMod .. " + P",           hl.dsp.exec_cmd("sh -c '" .. colorPicker .. " | wl-copy'"))
 hl.bind(mainMod .. " + SHIFT + P",   hl.dsp.exec_cmd(home .. "/.config/waybar/scripts/idle-toggle.sh"))
 hl.bind(mainMod .. " + SHIFT + A",   hl.dsp.exec_cmd(home .. "/.local/bin/rofi-launcher -show emoji"))
