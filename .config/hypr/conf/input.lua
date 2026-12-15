@@ -27,6 +27,15 @@ hl.config({
     },
 })
 
+-- ── Cursor ────────────────────────────────────────────────────────────────────
+hl.config({
+    cursor = {
+        hide_on_key_press = true,   -- hide the cursor while typing, it comes back when the mouse moves
+        -- inactive_timeout = 5,    -- hide after N seconds of no movement (0 = never)
+        -- no_warps = true,         -- never move the cursor on focus changes / keybinds
+    },
+})
+
 -- ── Touchpad gestures ──────────────────────────────────────────────────────────
 -- fingers:    number of fingers (2-5)
 -- direction:  "horizontal" | "vertical" | "left" | "right" | "up" | "down" |
