@@ -34,7 +34,7 @@ setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-setopt nocaseglob nocasematch
+setopt nocaseglob   # case-insensitive globbing (*.JPG matches *.jpg)
 
 # Colors for ls / grep / diff (populates LS_COLORS and enables --color=auto)
 eval "$(dircolors -b)"
@@ -60,6 +60,7 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#005500'
 [[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
   source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+if (( ${+ZSH_HIGHLIGHT_STYLES} )); then   # only if the plugin is installed
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#FF5555,bold'
 ZSH_HIGHLIGHT_STYLES[command]='fg=#39FF14,bold'
 ZSH_HIGHLIGHT_STYLES[builtin]='fg=#00FFAA,bold'
@@ -72,6 +73,7 @@ ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=#CCAA00'
 ZSH_HIGHLIGHT_STYLES[comment]='fg=#005500'
 ZSH_HIGHLIGHT_STYLES[path]='fg=#00FF41,underline'
 ZSH_HIGHLIGHT_STYLES[globbing]='fg=#00DDBB'
+fi
 
 # Powerlevel10k theme
 source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
