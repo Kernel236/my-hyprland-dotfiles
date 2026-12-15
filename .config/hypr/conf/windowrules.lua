@@ -151,3 +151,29 @@ hl.window_rule({
     size   = { 1000, 640 },
     persistent_size = true,
 })
+
+-- ── Media: Picture-in-Picture and full opacity ────────────────────────────────
+-- Firefox PiP: floating, visible on every workspace, keeps the video aspect
+-- ratio, bottom-right corner below the bar.
+hl.window_rule({
+    name   = "firefox-pip",
+    match  = { class = "^(firefox)$", title = "^(Picture-in-Picture)$" },
+    float  = true,
+    pin    = true,
+    keep_aspect_ratio = true,
+    size   = { 640, 360 },
+    move   = "monitor_w-660 monitor_h-380",
+})
+
+-- Video, images and recording previews: the theme dims inactive windows
+-- (inactive_opacity), which washes out media. Keep these fully opaque.
+hl.window_rule({
+    name    = "media-opaque",
+    match   = { class = "^(mpv|imv|obs|com\\.obsproject\\.Studio)$" },
+    opacity = "1.0 override 1.0 override",
+})
+hl.window_rule({
+    name    = "pip-opaque",
+    match   = { title = "^(Picture-in-Picture)$" },
+    opacity = "1.0 override 1.0 override",
+})
