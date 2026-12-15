@@ -17,7 +17,8 @@ hl.config({
 
         resize_on_border = true,   -- drag the border to resize
         allow_tearing    = false,  -- enable tearing (lowers latency, breaks vsync)
-        -- layout: "dwindle" (spiral) | "master" (master-stack)
+        -- layout: "dwindle" (spiral) | "master" (master-stack) |
+        --         "scrolling" (horizontal strip) | "monocle" (one window at a time)
         layout           = "dwindle",
     },
 
@@ -32,8 +33,8 @@ hl.config({
             size           = 6,      -- blur radius (higher = blurrier, heavier)
             passes         = 2,      -- blur passes (higher = smoother, heavier)
             vibrancy       = 0.1696, -- color saturation under the blur (0.0-1.0)
-            ignore_opacity = false,  -- true = blur on opaque windows too
-            xray           = true,   -- true = blur sees through transparent layers
+            ignore_opacity = false,  -- true = full blur behind translucent windows, false = blur scales with their opacity
+            xray           = true,   -- true = floating windows blur only the wallpaper, not tiled windows below (cheaper)
         },
     },
 
@@ -41,7 +42,6 @@ hl.config({
 
     dwindle = {
         preserve_split = true,  -- keep split direction when moving windows
-        -- pseudotile = true   -- tiled windows with a fixed size (like floating in layout)
     },
 
     misc = {
@@ -72,27 +72,31 @@ hl.curve("liner",  { type = "bezier", points = { { 1.0,  1.0  }, { 1.0,  1.0  } 
 -- Syntax: hl.animation({ leaf = "event", enabled = bool, speed = n, bezier = "name", style = "style" })
 -- speed: in tenths of a second (5 = 500ms, 10 = 1s)
 --
--- Leaf (events):
+-- Leaf (events), a child inherits from its parent when unset:
 --   windows / windowsIn / windowsOut / windowsMove
 --   layers / layersIn / layersOut
---   fade / fadeIn / fadeOut / fadeSwitch / fadeShadow / fadeDim
---   border / borderangle
---   workspaces / specialWorkspace
+--   fade / fadeIn / fadeOut / fadeSwitch / fadeShadow / fadeGlow / fadeDim /
+--     fadeLayers(In/Out) / fadePopups(In/Out) / fadeDpms
+--   border / borderangle / shadowangle / glowangle
+--   workspaces / workspacesIn / workspacesOut / specialWorkspace
 --
--- Style for windows and layers:
+-- Style for windows:
 --   "slide"     slides in from the screen edge
---   "slidevert" slides vertically
 --   "popin"     zoom from the center (takes optional %: style="popin 80%")
---   "fade"      pure fade
+--   "gnomed"    GNOME-like scale and fade
+--
+-- Style for layers (rofi, swaync, wlogout, ...):
+--   "slide" | "popin" | "fade"
 --
 -- Style for workspaces:
---   "slide"       scrolls horizontally
---   "slidevert"   scrolls vertically
---   "fade"        fade
---   "slidefade"   slide + fade together
+--   "slide"         scrolls horizontally
+--   "slidevert"     scrolls vertically
+--   "fade"          fade
+--   "slidefade"     slide + fade together
+--   "slidefadevert" vertical slide + fade
 --
--- Style for borderangle:
---   "loop"  continuous rotation of the gradient on the border
+-- Style for borderangle / shadowangle / glowangle:
+--   "once" (default) | "loop"  continuous rotation of the gradient
 hl.animation({ leaf = "windows",      enabled = true, speed = 6,  bezier = "wind",   style = "slide" })
 hl.animation({ leaf = "windowsIn",    enabled = true, speed = 6,  bezier = "winIn",  style = "slide" })
 hl.animation({ leaf = "windowsOut",   enabled = true, speed = 5,  bezier = "winOut", style = "slide" })

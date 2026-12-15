@@ -55,7 +55,7 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 -- Center floating window
 hl.bind(mainMod .. " + SPACE", hl.dsp.window.center())
 
--- Alt-Tab: cycle windows (prev/next) and bring to top
+-- Alt-Tab: cycle focus through the windows of the workspace (next/previous)
 hl.bind("ALT + Tab",         hl.dsp.window.cycle_next())
 hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }))
 

@@ -8,15 +8,19 @@ dofile(os.getenv("HOME") .. "/.config/hypr/theme.lua")
 -- Syntax: hl.layer_rule({ match = { namespace = "name" }, option = value })
 --
 -- match can use:
---   namespace = "stringa"   surface namespace (see: hyprctl layers)
+--   namespace = "name"     surface namespace (see: hyprctl layers)
 --   output    = "DP-1"      specific monitor
 --
 -- Available options:
---   blur      = true/false   apply blur to the surface background
---   animation = "fade"       animation: "fade" | "slide" | "slidevert" | "popin"
---   noanim    = true         disable animation for this surface
---   ignorealpha = 0.5        no blur under pixels with alpha < value
---   xray      = true         blur sees through transparent layers above
+--   blur         = true/false   apply blur to the surface background
+--   blur_popups  = true         also blur its popups
+--   animation    = "fade"       layer styles: "fade" | "slide" | "popin"
+--   no_anim      = true         disable animations for this surface
+--   ignore_alpha = 0.5          blur ignores pixels with opacity <= value
+--   xray         = true         blur xray mode for this layer (blur only
+--                               what is below the layers, not the windows)
+--   dim_around   = true         dim everything behind the layer
+--   above_lock   = 1            draw it above the lock screen
 --
 -- NOTE: swaync-notification-window (OSD popup) intentionally excluded —
 -- in Hyprland 0.55+ blur applies to the whole area including transparent pixels,

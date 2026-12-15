@@ -22,7 +22,8 @@
 --   no_focus   = true            does not receive automatic focus
 --   no_max_size = true           ignore the max size declared by the app
 --   min_size   = { w, h }        minimum size
---   opacity    = 0.9             opacity (or { active=1.0, inactive=0.8 })
+--   opacity    = "0.9"           opacity multiplier, a string: "0.9 0.7" = active/inactive,
+--                                append " override" to a value to set it instead of multiplying
 --   workspace  = "n"             opens on a specific workspace
 --   monitor    = "DP-1"          opens on a specific monitor
 --   suppress_event = "maximize"  block specific events from the app

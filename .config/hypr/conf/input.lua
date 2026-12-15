@@ -2,7 +2,7 @@
 
 hl.config({
     input = {
-        -- Keyboard layout — esempi: "us", "it", "de", "fr"
+        -- Keyboard layout — examples: "us", "it", "de", "fr"
         -- kb_variant for variants: "intl" (US international), "nodeadkeys" (IT without dead keys)
         -- kb_options for combos: "grp:alt_shift_toggle" (alt+shift switches layout)
         kb_layout  = "us",
@@ -11,7 +11,10 @@ hl.config({
         kb_options = "",
         kb_rules   = "",
 
-        -- follow_mouse: 0=focus on click only | 1=focus follows mouse | 2=focus+warp | 3=focus no warp
+        -- follow_mouse: 0 = moving the cursor never changes focus
+--               1 = focus always follows the cursor
+--               2 = cursor focus detached from keyboard focus, click moves keyboard focus
+--               3 = cursor and keyboard focus fully separate, click does not change it
         follow_mouse = 1,
         -- sensitivity: -1.0 (slow) to 1.0 (fast), 0 = default
         sensitivity  = 0,
@@ -25,9 +28,12 @@ hl.config({
 })
 
 -- ── Touchpad gestures ──────────────────────────────────────────────────────────
--- fingers:    number of fingers (3 or 4)
--- direction:  "horizontal" | "vertical"
--- action:     "workspace" (switch workspace) | "fullscreen" | "changegroup"
+-- fingers:    number of fingers (2-5)
+-- direction:  "horizontal" | "vertical" | "left" | "right" | "up" | "down" |
+--             "pinch" | "pinchin" | "pinchout" (+ optional mods = "SUPER")
+-- action:     "workspace" | "move" | "resize" | "close" | "float" | "fullscreen" |
+--             "special" (workspace_name = ...) | "cursor_zoom" | "scroll_move" |
+--             a Lua function, e.g. action = function() hl.exec_cmd("kitty") end
 hl.gesture({
     fingers   = 3,
     direction = "horizontal",
@@ -35,9 +41,9 @@ hl.gesture({
 })
 
 -- ── Specific device ──────────────────────────────────────────────────────────
--- Overrides sensitivity for a particular device.
--- To find the name: hyprctl devices
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
+-- Per-device overrides (any input option). Find the name with: hyprctl devices
+-- Example, a fast gaming mouse:
+-- hl.device({
+--     name        = "logitech-g502-hero-gaming-mouse",
+--     sensitivity = -0.5,
+-- })
