@@ -25,7 +25,7 @@ command -v pacman &>/dev/null     || die "pacman not found — Arch Linux only."
 echo -e "  Dotfiles from: ${CYAN}$DOTFILES${NC}"
 echo
 echo "  The following will be removed:"
-echo "    Config symlinks   $HOME/.config/{hypr,waybar,kitty,swaync,rofi,fastfetch,wlogout,btop,nvim}"
+echo "    Config symlinks   $HOME/.config/{hypr,waybar,kitty,swaync,rofi,fastfetch,wlogout,btop,nvim,spotify-launcher.conf}"
 echo "    Local bin scripts $HOME/.local/bin/{rofi-launcher,rofi-clipboard,rofi-wallpaper}"
 echo "    Assets            $HOME/.config/assets"
 echo "    Zsh setup         $HOME/.zshrc (symlink), $HOME/.oh-my-zsh, default shell → bash"
@@ -54,7 +54,7 @@ unlink_if_ours() {
 
 # ── Step 1: Config symlinks ───────────────────────────────────────────────────
 step "1/5  Removing $HOME/.config symlinks"
-for dir in hypr waybar kitty yazi swaync rofi fastfetch wlogout btop nvim; do
+for dir in hypr waybar kitty yazi swaync rofi fastfetch wlogout btop nvim spotify-launcher.conf; do
     unlink_if_ours "$HOME/.config/$dir"
 done
 

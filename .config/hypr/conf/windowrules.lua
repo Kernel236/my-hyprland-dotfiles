@@ -86,9 +86,11 @@ hl.window_rule({
 })
 
 -- Spotify: floating, comfortable size
+-- Class is "Spotify" under XWayland and "spotify" as a native Wayland app
+-- (see .config/spotify-launcher.conf).
 hl.window_rule({
     name   = "spotify-float",
-    match  = { class = "^(Spotify)$" },
+    match  = { class = "^([Ss]potify)$" },
     float  = true,
     size   = { 1100, 720 },
     center = true,
@@ -120,4 +122,69 @@ hl.window_rule({
     center = true,
     size   = { 880, 840 },
     pin    = true,
+})
+
+-- ── Utility windows: always float, centered, remember their size ─────────────
+-- Settings/mixer apps are small dialogs: tiling them reshuffles the whole
+-- workspace. persistent_size restores the size you gave them last time.
+hl.window_rule({
+    name   = "utility-float",
+    match  = { class = "^(org\\.pulseaudio\\.pavucontrol|pavucontrol|\\.?blueman-manager(-wrapped)?|nwg-look|qt5ct|qt6ct|kvantummanager)$" },
+    float  = true,
+    center = true,
+    size   = { 900, 620 },
+    persistent_size = true,
+})
+
+-- File chooser dialogs (portal and in-app GTK/Qt dialogs)
+hl.window_rule({
+    name   = "file-chooser-portal",
+    match  = { class = "^(xdg-desktop-portal-gtk)$" },
+    float  = true,
+    center = true,
+    size   = { 1000, 640 },
+    persistent_size = true,
+})
+hl.window_rule({
+    name   = "file-chooser-title",
+    match  = { title = "^(Open File|Open Files|Open Folder|Save File|Save As|File Upload|Select a File|Choose Files?)(.*)$" },
+    float  = true,
+    center = true,
+    size   = { 1000, 640 },
+    persistent_size = true,
+})
+
+-- ── Media: Picture-in-Picture and full opacity ────────────────────────────────
+-- Firefox PiP: floating, visible on every workspace, keeps the video aspect
+-- ratio, bottom-right corner below the bar.
+hl.window_rule({
+    name   = "firefox-pip",
+    match  = { class = "^(firefox)$", title = "^(Picture-in-Picture)$" },
+    float  = true,
+    pin    = true,
+    keep_aspect_ratio = true,
+    size   = { 640, 360 },
+    move   = "monitor_w-660 monitor_h-380",
+})
+
+-- Video, images and recording previews: the theme dims inactive windows
+-- (inactive_opacity), which washes out media. Keep these fully opaque.
+hl.window_rule({
+    name    = "media-opaque",
+    match   = { class = "^(mpv|imv|obs|com\\.obsproject\\.Studio)$" },
+    opacity = "1.0 override 1.0 override",
+})
+hl.window_rule({
+    name    = "pip-opaque",
+    match   = { title = "^(Picture-in-Picture)$" },
+    opacity = "1.0 override 1.0 override",
+})
+
+-- ── Idle: don't lock the screen while something is fullscreen ────────────────
+-- A fullscreen video, presentation or game inhibits hypridle (lock, screen off,
+-- suspend) for as long as it stays fullscreen.
+hl.window_rule({
+    name         = "idle-inhibit-fullscreen",
+    match        = { class = ".*" },
+    idle_inhibit = "fullscreen",
 })

@@ -135,6 +135,8 @@ link "$DOTFILES/.config/fastfetch"  "$HOME/.config/fastfetch"
 link "$DOTFILES/.config/wlogout"    "$HOME/.config/wlogout"
 link "$DOTFILES/.config/btop"       "$HOME/.config/btop"
 if $INSTALL_NVIM;  then link "$DOTFILES/.config/nvim"  "$HOME/.config/nvim";  fi
+# Spotify (spotify-launcher) as a native Wayland app; harmless if Spotify is not installed
+link "$DOTFILES/.config/spotify-launcher.conf" "$HOME/.config/spotify-launcher.conf"
 
 # ── Step 3: Zsh + Oh My Zsh ──────────────────────────────────────────────────
 if $INSTALL_ZSH; then
