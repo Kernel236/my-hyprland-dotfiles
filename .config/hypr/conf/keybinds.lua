@@ -55,7 +55,7 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 -- Center floating window
 hl.bind(mainMod .. " + SPACE", hl.dsp.window.center())
 
--- Alt-Tab: cycle windows (prev/next) and bring to top
+-- Alt-Tab: cycle focus through the windows of the workspace (next/previous)
 hl.bind("ALT + Tab",         hl.dsp.window.cycle_next())
 hl.bind("ALT + SHIFT + Tab", hl.dsp.window.cycle_next({ next = false }))
 
@@ -137,9 +137,9 @@ hl.bind(mainMod .. " + SHIFT + Print",   hl.dsp.exec_cmd(
     "sh -c 'grimblast save area /tmp/swappy-screenshot.png && swappy -f /tmp/swappy-screenshot.png'"
 ))
 
--- Volume (locked = works on lock screen too)
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-volume up"),   { locked = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-volume down"), { locked = true })
+-- Volume (locked = works on lock screen too, repeating = holding the key keeps going)
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-volume up"),   { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-volume down"), { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-volume mic"),  { locked = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-volume mute"), { locked = true })
 
@@ -150,8 +150,8 @@ hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = tr
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 -- Brightness
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-brightness up"),   { locked = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-brightness down"), { locked = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-brightness up"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/osd-brightness down"), { locked = true, repeating = true })
 
 -- Notification center toggle
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
@@ -162,6 +162,19 @@ hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(
     home .. "/.config/hypr/scripts/keybind-help.sh"
 ))
 
+-- Laptop lid (clamshell): closing it with an external monitor connected turns
+-- the panel off; opening it turns it back on. See scripts/lid-switch.
+-- Switch name from: hyprctl devices (section "Switches")
+hl.bind("switch:on:Lid Switch",  hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/lid-switch close"), { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/lid-switch open"),  { locked = true })
+
 -- Theme switch
 hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd(home .. "/.config/waybar/scripts/theme-switch.sh matrix"))
 hl.bind(mainMod .. " + CTRL + I",  hl.dsp.exec_cmd(home .. "/.config/waybar/scripts/theme-switch.sh macchiato"))
+
+-- ── Window groups / tabs (reference, disabled) ───────────────────────────────
+-- A group stacks windows in one tile with a tab bar (groupbar) on top.
+-- hl.bind(mainMod .. " + G",           hl.dsp.group.toggle())         -- make/dissolve a group
+-- hl.bind(mainMod .. " + ALT + Tab",   hl.dsp.group.next())           -- next tab
+-- hl.bind(mainMod .. " + SHIFT + G",   hl.dsp.group.lock_active())    -- lock: no windows in/out
+-- Look of the tab bar: hl.config({ group = { groupbar = { font_size = 10, height = 14 } } })

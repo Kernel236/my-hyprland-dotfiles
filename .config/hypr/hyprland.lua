@@ -41,7 +41,10 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 -- hl.env("NVD_BACKEND",               "direct")
 
 -- Qt
-hl.env("QT_QPA_PLATFORM",                    "wayland")
+-- "wayland;xcb": native Wayland, falling back to X11 (XWayland) for Qt apps
+-- that ship without the Wayland plugin (some AppImages and proprietary tools),
+-- which with plain "wayland" would refuse to start.
+hl.env("QT_QPA_PLATFORM",                    "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME",               "qt5ct")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION","1")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR",        "1")
@@ -78,6 +81,19 @@ hl.config({
 
 
 -----------------
+
+-- ── PERMISSIONS (reference, disabled) ────────────────────────────────────────
+-- With enforce_permissions, apps must be allowed to capture the screen
+-- (screencopy), load plugins, or use virtual keyboards; others get a popup.
+-- Needs a Hyprland restart, not just a reload.
+-- hl.config({ ecosystem = { enforce_permissions = true } })
+-- hl.permission({ binary = "/usr/bin/grim", type = "screencopy", mode = "allow" })
+-- hl.permission({ binary = "/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", type = "screencopy", mode = "allow" })
+-- Types: screencopy | plugin | keyboard | cursorpos   Modes: allow | ask | deny
+--
+-- Ecosystem: silence the update news / donation popups after upgrades
+-- hl.config({ ecosystem = { no_update_news = true, no_donation_nag = true } })
+
 ---- MODULES ----
 -----------------
 
