@@ -6,6 +6,10 @@ fi
 # PATH
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
+# Default editor for git commit messages, sudoedit, crontab -e, yazi, ...
+export EDITOR=nvim
+export VISUAL=nvim
+
 # Oh My Zsh (installed by install.sh in ~/.oh-my-zsh)
 # Loaded before everything below so our settings override its defaults.
 # The prompt theme is Powerlevel10k from the system package (bottom of file),
@@ -24,10 +28,14 @@ plugins=(
 [[ -f "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
 
 # History
+# EXTENDED_HISTORY stores a timestamp and duration for every command:
+# `history -i` (ISO dates) or `history -E` shows when you ran what, handy to
+# rebuild what you did during a CTF / pentest session.
+# A command starting with a space is not saved (HIST_IGNORE_SPACE).
 HISTFILE=~/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
-setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY EXTENDED_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 
 # Completion system (compinit is run by Oh My Zsh; fall back if it is missing)
 [[ -f "$ZSH/oh-my-zsh.sh" ]] || { autoload -Uz compinit && compinit; }
@@ -41,6 +49,18 @@ eval "$(dircolors -b)"
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias diff='diff --color=auto'
+
+# Git / Docker TUIs
+alias lg='lazygit'
+command -v lazydocker >/dev/null && alias lzd='lazydocker'
+
+# fzf (package fzf): Ctrl+R fuzzy history search, Ctrl+T insert a file path,
+# Alt+C cd into a subdirectory. `**<Tab>` fuzzy-completes paths and args.
+command -v fzf >/dev/null && source <(fzf --zsh)
+
+# zoxide (package zoxide): `z <part of a path>` jumps to the best match among
+# directories you visited, `zi` picks one interactively with fzf.
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
 # Arrow-key history search (matches on already-typed prefix)
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search

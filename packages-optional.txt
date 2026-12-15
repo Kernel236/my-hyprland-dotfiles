@@ -12,6 +12,8 @@ zsh-autosuggestions
 zsh-completions
 zsh-syntax-highlighting
 zsh-theme-powerlevel10k-git
+fzf
+zoxide
 
 # neovim — text editor with lazy.nvim, LSP, Treesitter
 # LSP runtime deps: nodejs+npm (bash/html/css/pyright/docker/yaml/prettier), python-pip (Mason fallback)
