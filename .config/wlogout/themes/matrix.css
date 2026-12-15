@@ -1,0 +1,5 @@
+/* wlogout colors — Matrix, red on black (imported by style.css via theme.css) */
+@define-color wl-bg     rgba(8, 0, 0, 0.88);      /* base, 88% */
+@define-color wl-fg     #ff4455;                  /* red */
+@define-color wl-dim    #cc3344;                  /* text */
+@define-color wl-hover  rgba(40, 8, 8, 0.85);     /* surface2, 85% */
