@@ -6,9 +6,6 @@
 #wireplumber:hover  { background: @pill-bg-hover; }
 #wireplumber.muted  { color: @accent-critical; }
 
-#backlight       { color: @yellow; }
-#backlight:hover { background: @pill-bg-hover; }
-
 #battery                    { color: @green; }
 #battery.charging,
 #battery.plugged            { color: @accent-info; }

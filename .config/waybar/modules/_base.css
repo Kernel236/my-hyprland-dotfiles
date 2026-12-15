@@ -25,12 +25,10 @@ window#waybar {
 #memory,
 #bluetooth,
 #network,
-#backlight,
 #battery,
 #wireplumber,
 #idle_inhibitor,
 #custom-temp,
-#custom-vpn,
 #custom-active-ip,
 #custom-weather,
 #privacy {
