@@ -32,6 +32,7 @@
     "custom/active-ip",
     "tray",
     "privacy",
+    "wireplumber",
     "battery",
     "custom/weather",
     "clock"
@@ -211,6 +212,19 @@
     "format": "💀",
     "tooltip-format": "Blackhat Theme",
     "on-click": "~/.config/waybar/scripts/theme-switch.sh matrix"
+  },
+
+  // ─── AUDIO ────────────────────────────────────────────────────────────
+  // Output volume of the default sink. Scroll changes it, right click mutes,
+  // left click opens the swaync control center (sliders, mic, media).
+  "wireplumber": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
+    "scroll-step": 5,
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{node_name}: {volume}%\nScroll: volume · Left: control center · Right: mute"
   },
 
   // ─── POWER ────────────────────────────────────────────────────────────

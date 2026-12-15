@@ -27,6 +27,7 @@ window#waybar {
 #network,
 #backlight,
 #battery,
+#wireplumber,
 #idle_inhibitor,
 #custom-temp,
 #custom-vpn,
