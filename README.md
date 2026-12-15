@@ -153,25 +153,38 @@ Config lives in `.config/nvim/` and is symlinked to `~/.config/nvim` by the inst
 
 **Plugin manager:** lazy.nvim (auto-bootstrapped on first launch)
 
-**LSP servers** (auto-installed via Mason on first launch):
+**Language support** (servers and formatters auto-installed via Mason on first launch, parsers by nvim-treesitter):
 
-| Language | Server |
+| Language | LSP server | Formatter (`<leader>cf`) |
+|---|---|---|
+| Python | pyright | ruff |
+| Bash | bash-language-server | shfmt |
+| C / C++ | clangd | clang-format |
+| Rust | rust-analyzer | rustfmt (from rustup) |
+| HTML / CSS | html-lsp, css-lsp | prettier |
+| Dockerfile / Compose | dockerfile-language-server, docker-compose-language-service | prettier (compose) |
+| YAML | yaml-language-server | prettier |
+| Lua (this config) | lua-language-server | - |
+
+To add or remove a language, edit the `servers` and `tools` lists in `lua/plugins/lsp.lua` and the parser list in `lua/plugins/treesitter.lua`.
+
+**Plugins:** Telescope, nvim-tree, nvim-treesitter (main branch), Mason, nvim-cmp + LuaSnip, conform.nvim, gitsigns, lazygit.nvim, which-key, lualine, indent-blankline, nvim-autopairs, nvim-surround, catppuccin
+
+**Key mappings** (leader = `Space`; press it and wait for the which-key popup to see everything):
+
+| Keys | Action |
 |---|---|
-| Python | pyright |
-| Lua | lua-language-server |
-| Bash | bash-language-server |
-| C / C++ | clangd |
-| HTML | html-lsp |
-| CSS | css-lsp |
-| Rust | rust-analyzer |
-
-Remove the languages you do not use.
-
-**Plugins:** Telescope, nvim-tree, nvim-treesitter, Mason, nvim-cmp + LuaSnip, lualine, indent-blankline, nvim-autopairs, nvim-surround, catppuccin
+| `<leader>ff` / `fg` / `fb` | find files / grep text / open buffers (Telescope) |
+| `<leader>t` | toggle the file tree; `<C-h/j/k/l>` move between windows |
+| `<S-h>` / `<S-l>` | previous / next buffer |
+| `gd`, `grr`, `grn`, `gra`, `K` | definition, references, rename, code action, docs |
+| `<leader>cf` | format buffer or selection (never on save) |
+| `<leader>gg` | lazygit |
+| `]h` / `[h`, `<leader>hp`, `<leader>hb` | next / previous git hunk, preview, blame |
 
 **Theme:** Catppuccin Macchiato with transparent background. Opacity and blur are managed by Hyprland on the Kitty window.
 
-**First launch:** Mason installs all LSP servers automatically (takes ~1-2 min on first launch).
+**First launch:** lazy.nvim installs the plugins, Mason the servers and formatters, nvim-treesitter compiles the parsers (needs `tree-sitter-cli`). Takes ~1-2 min; check with `:checkhealth`.
 
 ---
 
