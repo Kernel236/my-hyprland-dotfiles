@@ -61,7 +61,7 @@ echo
 
 SKIP_PKGS=()
 $INSTALL_KITTY  || SKIP_PKGS+=(kitty yazi)
-$INSTALL_ZSH    || SKIP_PKGS+=(zsh zsh-autosuggestions zsh-completions zsh-syntax-highlighting zsh-theme-powerlevel10k-git)
+$INSTALL_ZSH    || SKIP_PKGS+=(zsh zsh-autosuggestions zsh-completions zsh-syntax-highlighting zsh-theme-powerlevel10k-git fzf zoxide)
 $INSTALL_NVIM   || SKIP_PKGS+=(neovim lazygit ripgrep tree-sitter-cli nodejs npm python-pip)
 $INSTALL_EXTRAS || SKIP_PKGS+=(figlet cmatrix hunspell-it ttf-firacode-nerd ttf-cascadia-code-nerd ttf-cascadia-mono-nerd ttf-iosevka-nerd ttf-iosevkaterm-nerd ttf-fira-mono ttf-fira-sans cava easyeffects vim ex-vi-compat imv ncdu iotop vimix-cursors)
 
