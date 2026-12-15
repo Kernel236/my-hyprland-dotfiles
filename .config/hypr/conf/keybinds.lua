@@ -162,6 +162,12 @@ hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(
     home .. "/.config/hypr/scripts/keybind-help.sh"
 ))
 
+-- Laptop lid (clamshell): closing it with an external monitor connected turns
+-- the panel off; opening it turns it back on. See scripts/lid-switch.
+-- Switch name from: hyprctl devices (section "Switches")
+hl.bind("switch:on:Lid Switch",  hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/lid-switch close"), { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/lid-switch open"),  { locked = true })
+
 -- Theme switch
 hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd(home .. "/.config/waybar/scripts/theme-switch.sh matrix"))
 hl.bind(mainMod .. " + CTRL + I",  hl.dsp.exec_cmd(home .. "/.config/waybar/scripts/theme-switch.sh macchiato"))

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Clamshell mode: called by the "switch:on/off:Lid Switch" binds in
+# conf/keybinds.lua.
+#   close: if an external monitor is connected, turn the laptop panel off so
+#          windows and workspaces move to the external screen.
+#          With no external monitor nothing happens here: systemd-logind
+#          suspends the laptop as usual (HandleLidSwitch=suspend).
+#   open:  reload the config, which re-applies the monitor rules in
+#          hyprland.lua and turns the panel back on.
+# The panel name comes from LAPTOP_PANEL (default eDP-1, see hyprctl monitors).
+
+set -euo pipefail
+
+PANEL="${LAPTOP_PANEL:-eDP-1}"
+
+case "${1:-}" in
+  close)
+    others=$(hyprctl monitors -j | jq --arg p "$PANEL" '[.[] | select(.name != $p)] | length')
+    if [ "$others" -gt 0 ]; then
+      hyprctl eval "hl.monitor({ output = \"$PANEL\", disabled = true })" >/dev/null
+    fi
+    ;;
+  open)
+    hyprctl reload >/dev/null
+    ;;
+  *)
+    echo "usage: $0 close|open" >&2
+    exit 1
+    ;;
+esac
