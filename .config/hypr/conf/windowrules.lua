@@ -177,3 +177,12 @@ hl.window_rule({
     match   = { title = "^(Picture-in-Picture)$" },
     opacity = "1.0 override 1.0 override",
 })
+
+-- ── Idle: don't lock the screen while something is fullscreen ────────────────
+-- A fullscreen video, presentation or game inhibits hypridle (lock, screen off,
+-- suspend) for as long as it stays fullscreen.
+hl.window_rule({
+    name         = "idle-inhibit-fullscreen",
+    match        = { class = ".*" },
+    idle_inhibit = "fullscreen",
+})
