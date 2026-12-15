@@ -57,6 +57,13 @@ noto-fonts-emoji
 
 # utils
 cliphist
+wl-clipboard
+libnotify
+playerctl
+lm_sensors
+jq
+fastfetch
+btop
 gvfs
 gvfs-mtp
 7zip

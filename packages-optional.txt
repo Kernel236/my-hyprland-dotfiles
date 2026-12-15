@@ -17,6 +17,7 @@ zsh-theme-powerlevel10k-git
 # LSP runtime deps: nodejs+npm (bash/html/css/pyright), python-pip (Mason fallback)
 neovim
 lazygit
+ripgrep
 nodejs
 npm
 python-pip
