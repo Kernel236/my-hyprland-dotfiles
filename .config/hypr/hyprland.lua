@@ -47,6 +47,11 @@ hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION","1")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR",        "1")
 hl.env("QT_STYLE_OVERRIDE",                  "kvantum")
 
+-- Java (Swing/AWT apps like Burp Suite): Java assumes the window manager draws
+-- a frame around windows. Hyprland doesn't, so without this clicks near the
+-- edges are ignored or offset and drop-down menus are misplaced.
+hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
+
 -- Toolkit backends
 hl.env("GDK_BACKEND",    "wayland,x11,*")
 hl.env("SDL_VIDEODRIVER", "wayland")
@@ -55,6 +60,21 @@ hl.env("CLUTTER_BACKEND", "wayland")
 -- XDG
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_DESKTOP",  "Hyprland")
+
+
+----------------
+---- XWAYLAND ----
+----------------
+
+-- X11 apps (Burp, Spotify...) cannot do fractional scaling. With a monitor at
+-- scale 1.25 Hyprland would render them at 1x and upscale them, so they look
+-- blurry. force_zero_scaling shows them at native resolution instead: sharp,
+-- but ~20% smaller. Raise the font size inside the app to compensate.
+hl.config({
+    xwayland = {
+        force_zero_scaling = true,
+    },
+})
 
 
 -----------------
