@@ -18,7 +18,10 @@
 -- exports WAYLAND_DISPLAY and friends to systemd/dbus on startup.
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("systemctl --user start plasma-polkit-agent.service swaync.service waybar.service hypridle.service cliphist.service")
+    -- reset-failed first: at logout swaync can be D-Bus activated while the
+    -- display is already gone, fail a few times and hit systemd's start limit,
+    -- which would otherwise block the start below for a few seconds.
+    hl.exec_cmd("systemctl --user reset-failed; systemctl --user start plasma-polkit-agent.service swaync.service waybar.service hypridle.service cliphist.service")
     hl.exec_cmd("uwsm app -- awww-daemon")
 
     -- one-shot: pick a random wallpaper for the active theme
