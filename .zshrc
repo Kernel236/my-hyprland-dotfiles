@@ -6,14 +6,31 @@ fi
 # PATH
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
+# Oh My Zsh (installed by install.sh in ~/.oh-my-zsh)
+# Loaded before everything below so our settings override its defaults.
+# The prompt theme is Powerlevel10k from the system package (bottom of file),
+# so ZSH_THEME stays empty. OMZ also runs compinit, so we don't call it again.
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+zstyle ':omz:update' mode reminder   # remind to run `omz update`, never auto-update
+plugins=(
+  git                 # git aliases: gst, gco, gaa, gcmsg, glog ... (`alias | grep git`)
+  sudo                # press Esc twice to prefix the current/previous command with sudo
+  extract             # `extract <archive>` for any archive format
+  colored-man-pages   # colored man pages
+  docker              # docker completion
+  docker-compose      # docker compose completion and aliases
+)
+[[ -f "$ZSH/oh-my-zsh.sh" ]] && source "$ZSH/oh-my-zsh.sh"
+
 # History
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
 
-# Completion system
-autoload -Uz compinit && compinit
+# Completion system (compinit is run by Oh My Zsh; fall back if it is missing)
+[[ -f "$ZSH/oh-my-zsh.sh" ]] || { autoload -Uz compinit && compinit; }
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"

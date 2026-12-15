@@ -165,8 +165,8 @@ if $INSTALL_ZSH; then
 
     echo
     warn "First zsh launch will run 'p10k configure' to set up the prompt."
-    warn "zsh-autosuggestions and zsh-syntax-highlighting must be available"
-    warn "as oh-my-zsh plugins — see README if they are missing."
+    info "Oh My Zsh plugins enabled in .zshrc: git, sudo, extract, colored-man-pages, docker, docker-compose"
+    info "zsh-autosuggestions and zsh-syntax-highlighting come from the system packages."
 
 else
     info "Skipping Zsh setup."
