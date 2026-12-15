@@ -30,7 +30,7 @@ Hyprland is launched via `uwsm`. Make sure uwsm is configured correctly for your
 
 Common causes:
 
-- **Missing polkit agent** - `polkit-kde-agent` must be installed and is autostarted in `.config/hypr/conf/autostart.lua`. Verify it is running: `pgrep polkit-kde-agent`.
+- **Missing polkit agent** - `polkit-kde-agent` must be installed. It runs as the `plasma-polkit-agent` user unit, started from `.config/hypr/conf/autostart.lua`. Verify it is running: `systemctl --user status plasma-polkit-agent`.
 - **XDG portal conflict** - only `xdg-desktop-portal-hyprland` should be active. Remove other portal packages if present: `yay -Rns xdg-desktop-portal-gtk xdg-desktop-portal-wlr`.
 - **GPU driver missing** - install your driver before starting Hyprland (e.g. `mesa` for AMD/Intel, `nvidia-dkms` + `nvidia-utils` for Nvidia).
 
@@ -46,10 +46,17 @@ For the previous (crashed) session, use `journalctl --user -b -u 'wayland-wm@*'`
 
 ## Waybar does not appear
 
-If Waybar crashes on launch, run it manually to see the error:
+Waybar, swaync, hypridle, cliphist and the polkit agent run as systemd user units (see `.config/hypr/conf/autostart.lua`). Check their state and logs:
 
 ```bash
-waybar 2>&1 | head -30
+systemctl --user status waybar swaync hypridle cliphist plasma-polkit-agent
+journalctl --user -u waybar -b | tail -30
+```
+
+To see a config error directly, stop the unit and run Waybar in the foreground:
+
+```bash
+systemctl --user stop waybar && waybar -l debug 2>&1 | head -30
 ```
 
 Common causes:

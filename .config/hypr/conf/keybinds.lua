@@ -119,8 +119,12 @@ hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd(
     " -b 5"
 ))
 
--- Waybar toggle
-hl.bind("CTRL + ESCAPE", hl.dsp.exec_cmd("sh -c 'killall waybar || waybar'"))
+-- Waybar toggle (waybar runs as a systemd user unit, see autostart.lua)
+hl.bind("CTRL + ESCAPE", hl.dsp.exec_cmd(
+    "sh -c 'systemctl --user is-active -q waybar.service" ..
+    " && systemctl --user stop waybar.service" ..
+    " || systemctl --user start waybar.service'"
+))
 
 -- Screenshots
 hl.bind(            "Print",              hl.dsp.exec_cmd("grimblast --notify copysave screen"))
