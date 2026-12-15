@@ -1,0 +1,216 @@
+# vim:fileencoding=utf-8:foldmethod=marker
+
+# : Manager {{{
+
+[mgr]
+cwd = { fg = "#cc3344" }
+
+# Find
+find_keyword  = { fg = "#ffdd44", bold = true, italic = true, underline = true }
+find_position = { fg = "#ff4455", bg = "reset", bold = true, italic = true }
+
+# Marker
+marker_copied   = { fg = "#ff4455", bg = "#ff4455" }
+marker_cut      = { fg = "#ff4455", bg = "#ff4455" }
+marker_marked   = { fg = "#cc3344", bg = "#cc3344" }
+marker_selected = { fg = "#ffdd44", bg = "#ffdd44" }
+
+# Count
+count_copied   = { fg = "#080000", bg = "#ff4455" }
+count_cut      = { fg = "#080000", bg = "#ff4455" }
+count_selected = { fg = "#080000", bg = "#ffdd44" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#8a5555" }
+
+# : }}}
+
+
+# : Tabs {{{
+
+[tabs]
+active   = { fg = "#080000", bg = "#e8809a", bold = true }
+inactive = { fg = "#e8809a", bg = "#160404" }
+
+# : }}}
+
+
+# : Mode {{{
+
+[mode]
+
+normal_main = { fg = "#080000", bg = "#e8809a", bold = true }
+normal_alt  = { fg = "#e8809a", bg = "#160404" }
+
+# Select mode
+select_main = { fg = "#080000", bg = "#cc3344", bold = true }
+select_alt  = { fg = "#cc3344", bg = "#160404" }
+
+# Unset mode
+unset_main = { fg = "#080000", bg = "#ff6677", bold = true }
+unset_alt  = { fg = "#ff6677", bg = "#160404" }
+
+# : }}}
+
+
+# : Status bar {{{
+
+[status]
+# Permissions
+perm_sep   = { fg = "#8a5555" }
+perm_type  = { fg = "#e8809a" }
+perm_read  = { fg = "#ffdd44" }
+perm_write = { fg = "#ff4455" }
+perm_exec  = { fg = "#ff4455" }
+
+# Progress
+progress_label  = { fg = "#ffffff", bold = true }
+progress_normal = { fg = "#ff4455", bg = "#1e0606" }
+progress_error  = { fg = "#ffdd44", bg = "#ff4455" }
+
+# : }}}
+
+
+# : Pick {{{
+
+[pick]
+border   = { fg = "#e8809a" }
+active   = { fg = "#ff4455", bold = true }
+inactive = {}
+
+# : }}}
+
+
+# : Input {{{
+
+[input]
+border   = { fg = "#e8809a" }
+title    = {}
+value    = {}
+hint     = { fg = "#8a5555", italic = true }
+selected = { reversed = true }
+
+# : }}}
+
+
+# : Completion {{{
+
+[cmp]
+border = { fg = "#e8809a" }
+
+# : }}}
+
+
+# : Tasks {{{
+
+[tasks]
+border  = { fg = "#e8809a" }
+title   = {}
+hovered = { fg = "#ff4455", bold = true }
+
+# : }}}
+
+
+# : Which {{{
+
+[which]
+border          = { fg = "#e8809a" }
+cand            = { fg = "#cc3344" }
+rest            = { fg = "#a05a6a" }
+desc            = { fg = "#ff4455" }
+separator       = "  "
+separator_style = { fg = "#280808" }
+
+# : }}}
+
+
+# : Help {{{
+
+[help]
+on      = { fg = "#cc3344" }
+run     = { fg = "#ff4455" }
+hovered = { reversed = true, bold = true }
+footer  = { fg = "#160404", bg = "#cc3344" }
+
+# : }}}
+
+
+# : Spotter {{{
+
+[spot]
+border   = { fg = "#e8809a" }
+title    = { fg = "#e8809a" }
+tbl_col  = { fg = "#cc3344" }
+tbl_cell = { fg = "#ff4455", bg = "#1e0606" }
+
+# : }}}
+
+
+# : Notification {{{
+
+[notify]
+title_info  = { fg = "#ff4455" }
+title_warn  = { fg = "#ffdd44" }
+title_error = { fg = "#ff4455" }
+
+# : }}}
+
+
+# : File-specific styles {{{
+
+[filetype]
+
+rules = [
+	# Image
+	{ mime = "**/image/*", fg = "#cc3344" },
+	# Media
+	{ mime = "**/{audio,video}/*", fg = "#ffdd44" },
+	# Archive
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ff4455" },
+	# Document
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#ff4455" },
+	# Virtual file system
+	{ mime = "vfs/{absent,stale}", fg = "#a05a6a" },
+	# Fallback
+	{ url = "*", fg = "#cc3344" },
+	{ url = "*/", fg = "#e8809a" },
+]
+
+# : }}}
+
+[icon]
+
+dirs = [
+	{ name = ".config", text = "", fg = "#ff4455" },
+	{ name = ".git", text = "", fg = "#cc3344" },
+	{ name = ".github", text = "", fg = "#e8809a" },
+	{ name = ".npm", text = "", fg = "#e8809a" },
+	{ name = "Desktop", text = "", fg = "#cc3344" },
+	{ name = "Development", text = "", fg = "#cc3344" },
+	{ name = "Documents", text = "", fg = "#cc3344" },
+	{ name = "Downloads", text = "", fg = "#cc3344" },
+	{ name = "Library", text = "", fg = "#cc3344" },
+	{ name = "Movies", text = "", fg = "#cc3344" },
+	{ name = "Music", text = "", fg = "#cc3344" },
+	{ name = "Pictures", text = "", fg = "#cc3344" },
+	{ name = "Public", text = "", fg = "#cc3344" },
+	{ name = "Videos", text = "", fg = "#cc3344" },
+]
+conds = [
+	# Special files
+	{ if = "orphan", text = "", fg = "#cc3344" },
+	{ if = "link", text = "", fg = "#8a5555" },
+	{ if = "block", text = "", fg = "#ff6677" },
+	{ if = "char", text = "", fg = "#ff6677" },
+	{ if = "fifo", text = "", fg = "#ff6677" },
+	{ if = "sock", text = "", fg = "#ff6677" },
+	{ if = "sticky", text = "", fg = "#ff6677" },
+	{ if = "dummy", text = "", fg = "#ff4455" },
+
+	# Fallback
+	{ if = "dir & hovered", text = "", fg = "#e8809a" },
+	{ if = "dir", text = "", fg = "#e8809a" },
+	{ if = "exec", text = "", fg = "#ff4455" },
+	{ if = "!dir", text = "", fg = "#cc3344" },
+]

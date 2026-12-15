@@ -18,3 +18,5 @@ assets/themes/
 .config/fastfetch/config.jsonc
 .config/swaync/theme.css
 .config/swaync/style.css
+.config/wlogout/theme.css
+.config/yazi/theme.toml

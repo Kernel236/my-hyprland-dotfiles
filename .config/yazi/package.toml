@@ -1,0 +1,7 @@
+[plugin]
+deps = []
+
+[[flavor.deps]]
+use = "yazi-rs/flavors:catppuccin-macchiato"
+rev = "38c08d8"
+hash = "24f465f7b5df0a91b8e7190d926f2bc2"

@@ -1,0 +1,4 @@
+# yazi theme — Catppuccin Macchiato (symlinked to theme.toml by theme-switch.sh)
+[flavor]
+dark  = "catppuccin-macchiato"
+light = "catppuccin-macchiato"
