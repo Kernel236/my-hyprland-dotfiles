@@ -34,13 +34,16 @@ hl.env("HYPRCURSOR_SIZE",   "24")
 -- Firefox
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 
--- Nvidia
-hl.env("LIBVA_DRIVER_NAME",            "nvidia")
-hl.env("XDG_SESSION_TYPE",             "wayland")
-hl.env("GBM_BACKEND",                  "nvidia-drm")
-hl.env("__GLX_VENDOR_LIBRARY_NAME",    "nvidia")
-hl.env("NVD_BACKEND",                  "direct")
+-- Electron apps: run natively on Wayland when possible
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+
+-- NVIDIA only: uncomment on machines with an NVIDIA GPU (proprietary driver).
+-- Leave commented on Intel/AMD: forcing these breaks VA-API video decoding.
+-- See https://wiki.hypr.land/Nvidia/
+-- hl.env("LIBVA_DRIVER_NAME",         "nvidia")
+-- hl.env("GBM_BACKEND",               "nvidia-drm")
+-- hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
+-- hl.env("NVD_BACKEND",               "direct")
 
 -- Qt
 hl.env("QT_QPA_PLATFORM",                    "wayland")
