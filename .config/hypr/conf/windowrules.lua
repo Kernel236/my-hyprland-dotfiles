@@ -121,3 +121,33 @@ hl.window_rule({
     size   = { 880, 840 },
     pin    = true,
 })
+
+-- ── Utility windows: always float, centered, remember their size ─────────────
+-- Settings/mixer apps are small dialogs: tiling them reshuffles the whole
+-- workspace. persistent_size restores the size you gave them last time.
+hl.window_rule({
+    name   = "utility-float",
+    match  = { class = "^(org\\.pulseaudio\\.pavucontrol|pavucontrol|\\.?blueman-manager(-wrapped)?|nwg-look|qt5ct|qt6ct|kvantummanager)$" },
+    float  = true,
+    center = true,
+    size   = { 900, 620 },
+    persistent_size = true,
+})
+
+-- File chooser dialogs (portal and in-app GTK/Qt dialogs)
+hl.window_rule({
+    name   = "file-chooser-portal",
+    match  = { class = "^(xdg-desktop-portal-gtk)$" },
+    float  = true,
+    center = true,
+    size   = { 1000, 640 },
+    persistent_size = true,
+})
+hl.window_rule({
+    name   = "file-chooser-title",
+    match  = { title = "^(Open File|Open Files|Open Folder|Save File|Save As|File Upload|Select a File|Choose Files?)(.*)$" },
+    float  = true,
+    center = true,
+    size   = { 1000, 640 },
+    persistent_size = true,
+})
