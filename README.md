@@ -199,6 +199,18 @@ The wallpaper picker (`Super + Shift + W`) opens a Rofi gallery. A random wallpa
 
 ---
 
+## Waybar
+
+- **Volume**: scroll to change, right click to mute, left click opens the swaync control center (volume, mic and brightness sliders, media).
+- **Weather**: set your city in `~/.config/uwsm/env` (outside the repo, so it never ends up in git), then log out and back in:
+  ```bash
+  export WAYBAR_WEATHER_CITY=Rome
+  ```
+  Without it, wttr.in guesses the location from your IP.
+- **IP**: shows the VPN address when a `tun`/`wg` interface is up (handy for HTB/CTF), otherwise the LAN address.
+
+---
+
 ## Keybinds
 
 A cheatsheet overlay is available at any time with `Super + I`. All bindings are defined in `.config/hypr/conf/keybinds.lua`.
