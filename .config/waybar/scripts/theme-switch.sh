@@ -22,6 +22,7 @@ ln -sf "$HOME/.config/rofi/colors-${theme}.rasi"      "$HOME/.config/rofi/colors
 ln -sf "$HOME/.config/kitty/themes/${theme}.conf"     "$HOME/.config/kitty/theme.conf"
 ln -sf "$HOME/.config/swaync/themes/${theme}.css"     "$HOME/.config/swaync/theme.css"
 ln -sf "$HOME/.config/wlogout/themes/${theme}.css"    "$HOME/.config/wlogout/theme.css"
+ln -sf "$HOME/.config/yazi/themes/${theme}.toml"      "$HOME/.config/yazi/theme.toml"
 rm -f "$HOME/.config/swaync/style.css"
 cp "$HOME/.config/swaync/themes/${theme}.css"         "$HOME/.config/swaync/style.css"
 ln -sf "$HOME/.config/hypr/themes/${theme}.lua"  "$HOME/.config/hypr/theme.lua"

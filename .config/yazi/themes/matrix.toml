@@ -1,0 +1,4 @@
+# yazi theme — Matrix, red on black (symlinked to theme.toml by theme-switch.sh)
+[flavor]
+dark  = "matrix"
+light = "matrix"
