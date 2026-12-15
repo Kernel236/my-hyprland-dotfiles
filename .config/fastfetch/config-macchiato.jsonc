@@ -14,8 +14,7 @@
 
   "modules": [
     {
-      "type": "title",
-      "host": "false"
+      "type": "title"
     },
     "separator",
 

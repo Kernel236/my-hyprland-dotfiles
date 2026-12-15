@@ -62,7 +62,7 @@ echo
 SKIP_PKGS=()
 $INSTALL_KITTY  || SKIP_PKGS+=(kitty yazi)
 $INSTALL_ZSH    || SKIP_PKGS+=(zsh zsh-autosuggestions zsh-completions zsh-syntax-highlighting zsh-theme-powerlevel10k-git)
-$INSTALL_NVIM   || SKIP_PKGS+=(neovim lazygit nodejs npm python-pip)
+$INSTALL_NVIM   || SKIP_PKGS+=(neovim lazygit ripgrep nodejs npm python-pip)
 $INSTALL_EXTRAS || SKIP_PKGS+=(figlet cmatrix hunspell-it ttf-firacode-nerd ttf-cascadia-code-nerd ttf-cascadia-mono-nerd ttf-iosevka-nerd ttf-iosevkaterm-nerd ttf-fira-mono ttf-fira-sans cava easyeffects vim ex-vi-compat imv ncdu iotop vimix-cursors)
 
 # ── Step 1: Package check ─────────────────────────────────────────────────────
@@ -165,8 +165,8 @@ if $INSTALL_ZSH; then
 
     echo
     warn "First zsh launch will run 'p10k configure' to set up the prompt."
-    warn "zsh-autosuggestions and zsh-syntax-highlighting must be available"
-    warn "as oh-my-zsh plugins — see README if they are missing."
+    info "Oh My Zsh plugins enabled in .zshrc: git, sudo, extract, colored-man-pages, docker, docker-compose"
+    info "zsh-autosuggestions and zsh-syntax-highlighting come from the system packages."
 
 else
     info "Skipping Zsh setup."

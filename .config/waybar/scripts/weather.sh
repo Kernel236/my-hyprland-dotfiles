@@ -38,7 +38,7 @@ esac
 TOOLTIP=$(echo "$RESP" | jq -r --arg city "$CITY" '
   ($city | ascii_upcase) as $c |
   "<b>" + $c + "</b>\n" +
-  (.current_condition[0] | "Ora: \(.temp_C)° \(.weatherDesc[0].value)\nFeel: \(.FeelsLikeC)° · Umid: \(.humidity)%") + "\n\n" +
+  (.current_condition[0] | "Now: \(.temp_C)° \(.weatherDesc[0].value)\nFeel: \(.FeelsLikeC)° · Humidity: \(.humidity)%") + "\n\n" +
   (.weather[0:3] | map("• \(.date): \(.maxtempC)°/\(.mintempC)° \(.hourly[4].weatherDesc[0].value)") | join("\n"))
 ')
 

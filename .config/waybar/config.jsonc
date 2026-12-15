@@ -9,7 +9,6 @@
   "mode": "dock",
   "exclusive": true,
   "passthrough": false,
-  "gtk-layer-shell": true,
   "height": 0,
   "spacing": 3,
   "fixed-center": true,

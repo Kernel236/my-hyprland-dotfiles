@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
 # Reads CPU temperature from sensors with fallback on thermal_zone0.
 # Outputs JSON for waybar custom module.
+#
+# Prefers the CPU package sensor: coretemp (Intel, "Package id 0") or
+# k10temp/zenpower (AMD, "Tctl"). The first feature of those chips is the
+# package temperature. Any other chip (acpitz, nvme, wifi...) is only a fallback,
+# since it can be 10+ degrees off from the real CPU temperature.
 
 set -euo pipefail
 
 TEMP=""
 if command -v sensors &>/dev/null; then
   TEMP=$(sensors -j 2>/dev/null | jq -r '
-    [
-      .[] | to_entries[] | .value | objects |
-      to_entries[] | select(.key | test("temp[0-9]+_input"; "i")) | .value
-    ] | first // empty
+    def first_temp: [ to_entries[] | .value | objects | to_entries[]
+                      | select(.key | test("^temp[0-9]+_input$")) | .value ] | first;
+    ( [ to_entries[] | select(.key | test("^(coretemp|k10temp|zenpower)")) | .value | first_temp ]
+      + [ .[] | first_temp ] )
+    | map(select(. != null)) | first // empty
   ')
 fi
 
