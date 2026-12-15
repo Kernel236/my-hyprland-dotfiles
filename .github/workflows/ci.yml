@@ -11,7 +11,7 @@ jobs:
     name: ShellCheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install ShellCheck
         run: sudo apt-get install -y shellcheck
       - name: Run ShellCheck
@@ -23,7 +23,7 @@ jobs:
     name: Lua syntax
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install Lua
         run: sudo apt-get install -y lua5.4
       - name: Check Lua syntax
@@ -35,7 +35,7 @@ jobs:
     name: Repo integrity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Required files exist
         run: |
           fail=0
@@ -94,7 +94,7 @@ jobs:
     name: File permissions
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: All .sh files must be executable
         run: |
           fail=0
