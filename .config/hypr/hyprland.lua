@@ -41,7 +41,10 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 -- hl.env("NVD_BACKEND",               "direct")
 
 -- Qt
-hl.env("QT_QPA_PLATFORM",                    "wayland")
+-- "wayland;xcb": native Wayland, falling back to X11 (XWayland) for Qt apps
+-- that ship without the Wayland plugin (some AppImages and proprietary tools),
+-- which with plain "wayland" would refuse to start.
+hl.env("QT_QPA_PLATFORM",                    "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME",               "qt5ct")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION","1")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR",        "1")
