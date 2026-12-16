@@ -2,15 +2,15 @@
    Notify+Theme drawer (control-center handle + macchiato + matrix)
    ───────────────────────────────────────────────────────── */
 
-/* Il gruppo è trasparente — il background lo porta la campanella */
+/* The group is transparent — the bell carries the background */
 #notify {
   background: transparent;
   padding: 0 2px;
   margin: 4px 0;
 }
 
-/* Pulsanti tema: trasparenti, così l'arancione della campanella
-   non viene "coperto" da un box grigio quando il drawer è aperto */
+/* Theme buttons: transparent, so the bell's orange
+   is not "covered" by a grey box when the drawer is open */
 #custom-theme-macchiato,
 #custom-theme-hacker {
   background: transparent;

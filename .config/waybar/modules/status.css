@@ -12,15 +12,9 @@
 #privacy item.screenshare { color: @accent-warning; }
 #privacy item.audio-out   { color: @accent-good; }
 
-#custom-vpn {
-  color: @accent-good;
-  background: alpha(@accent-good, 0.15);
-  min-width: 0;
-}
-
 #idle_inhibitor {
   color: @text-dim;
-  /* background: @pill-bg ereditato da _base.css */
+  /* background: @pill-bg inherited from _base.css */
   padding: 2px 6px;
   opacity: 0.55;
 }

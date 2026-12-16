@@ -165,7 +165,7 @@ scrollbar slider {
   background: alpha(@crust, 0.12);
 }
 
-/* Control Center pannello */
+/* Control Center panel */
 .control-center {
   background: alpha(@base, 0.88);
   border-radius: 4px;

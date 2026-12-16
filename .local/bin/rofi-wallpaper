@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# rofi-wallpaper — galleria wallpaper con thumbnail + opzione random.
-# Applica il wallpaper scelto con awww e aggiorna il symlink usato
-# da launcher.rasi come background-image.
+# rofi-wallpaper — wallpaper gallery with thumbnails + random option.
+# Applies the chosen wallpaper with awww and updates the symlink used
+# by launcher.rasi as background-image.
 #
-# Uso: rofi-wallpaper            → apre il picker visuale
-#      rofi-wallpaper --random   → applica wallpaper casuale senza aprire rofi
+# Usage: rofi-wallpaper          → opens the visual picker
+#      rofi-wallpaper --random   → applies a random wallpaper without opening rofi
 
 set -euo pipefail
 
-WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/sfondi")
+WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/whitehat")
 CURRENT_LINK="$HOME/.config/rofi/.current_wallpaper"
 THEME="$HOME/.config/rofi/wallpaper.rasi"
 
@@ -18,7 +18,7 @@ apply_wall() {
     ln -sf "$path" "$CURRENT_LINK"
 }
 
-# --random: usato dall'autostart per inizializzare il symlink all'avvio
+# --random: used by autostart to initialize the symlink at startup
 if [[ "${1:-}" == "--random" ]]; then
     target=$(find "$WALL_DIR" -maxdepth 1 -type f \
         \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
@@ -27,18 +27,18 @@ if [[ "${1:-}" == "--random" ]]; then
     exit 0
 fi
 
-# Raccoglie i wallpaper in un array (ordinati per nome)
+# Collect the wallpapers into an array (sorted by name)
 mapfile -d '' walls < <(find "$WALL_DIR" -maxdepth 1 -type f \
     \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
     -print0 | sort -z)
 
 if [[ ${#walls[@]} -eq 0 ]]; then
-    notify-send "rofi-wallpaper" "Nessun wallpaper trovato in $WALL_DIR" --urgency=critical
+    notify-send "rofi-wallpaper" "No wallpaper found in $WALL_DIR" --urgency=critical
     exit 1
 fi
 
-# Costruisce le voci dmenu con thumbnail come icone (formato rofi 1.7+):
-# "testo\x00icon\x1f/path/assoluto/immagine\n"
+# Build the dmenu entries with thumbnails as icons (rofi 1.7+ format):
+# "testo\x00icon\x1f/absolute/path/image\n"
 chosen=$(
     {
         printf '󰑐  Random\x00icon\x1f%s\n' "${walls[RANDOM % ${#walls[@]}]}"
@@ -49,7 +49,7 @@ chosen=$(
              -p "Wallpaper" \
              -show-icons \
              -theme "$THEME"
-) || exit 0   # Escape = uscita pulita
+) || exit 0   # Escape = clean exit
 
 [[ -z "$chosen" ]] && exit 0
 

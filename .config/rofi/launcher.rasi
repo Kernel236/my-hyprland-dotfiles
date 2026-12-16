@@ -1,7 +1,7 @@
-/* launcher.rasi — sidebar verticale sx + contenuto dx, 2 colonne.
+/* launcher.rasi — vertical sidebar on the left + content on the right, 2 columns.
  * Struttura: mainbox (horizontal) → [mode-switcher | listbox]
  *            listbox (vertical)   → [inputbar | listview]
- * Importa colors.rasi (swap-target) — mai hardcodare hex qui.
+ * Imports colors.rasi (swap target) — never hardcode hex here.
  */
 
 @import "colors.rasi"
@@ -26,7 +26,7 @@ window {
     padding:          0px;
 }
 
-/* ---- Mainbox: orizzontale, sfondo = wallpaper corrente ---- */
+/* ---- Mainbox: horizontal, background = current wallpaper ---- */
 mainbox {
     orientation:      horizontal;
     children:         [ "mode-switcher", "listbox" ];
@@ -36,7 +36,7 @@ mainbox {
     background-image: url("~/.config/rofi/.current_wallpaper", width);
 }
 
-/* ---- Sidebar sinistra: tab verticali icon-only ---- */
+/* ---- Left sidebar: vertical icon-only tabs ---- */
 mode-switcher {
     orientation:      vertical;
     expand:           false;
@@ -63,7 +63,7 @@ button selected {
     text-color:       @accent;
 }
 
-/* ---- Area contenuto destra: inputbar + listview impilati ---- */
+/* ---- Right content area: inputbar + listview stacked ---- */
 listbox {
     orientation:      vertical;
     children:         [ "inputbar", "listview" ];
@@ -92,7 +92,7 @@ entry {
     cursor:             text;
 }
 
-/* ---- Risultati: 2 colonne ---- */
+/* ---- Results: 2 columns ---- */
 listview {
     columns:          2;
     lines:            5;

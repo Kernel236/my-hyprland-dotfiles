@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────
    Theme — Catppuccin Macchiato
-   Palette completa + role mapping per la waybar.
-   Per cambiare tema: ln -sf themes/X.css theme.css + killall -SIGUSR2 waybar
+   Full palette + role mapping for waybar.
+   To change theme: ln -sf themes/X.css theme.css + killall -SIGUSR2 waybar
    ───────────────────────────────────────────────────────── */
 
 /* ── Palette ── */

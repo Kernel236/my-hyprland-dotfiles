@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────
-   Control center — dentro #notify (porta il proprio pill)
+   Control center — inside #notify (carries its own pill)
    ───────────────────────────────────────────────────────── */
 
 #custom-control-center {
@@ -13,7 +13,7 @@
   background: @pill-bg-hover;
   color: @accent-hover;
 }
-/* Notifiche attive: arancione solido — niente grigio che trapela */
+/* Active notifications: solid orange — no grey bleeding through */
 #custom-control-center.notification {
   color: @base;
   background: @accent-warning;

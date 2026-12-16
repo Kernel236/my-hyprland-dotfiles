@@ -25,14 +25,14 @@ command -v pacman &>/dev/null     || die "pacman not found — Arch Linux only."
 echo -e "  Dotfiles from: ${CYAN}$DOTFILES${NC}"
 echo
 echo "  The following will be removed:"
-echo "    Config symlinks   $HOME/.config/{hypr,waybar,kitty,swaync,rofi,fastfetch,wlogout,btop,nvim}"
+echo "    Config symlinks   $HOME/.config/{hypr,waybar,kitty,swaync,rofi,fastfetch,wlogout,btop,nvim,spotify-launcher.conf}"
 echo "    Local bin scripts $HOME/.local/bin/{rofi-launcher,rofi-clipboard,rofi-wallpaper}"
 echo "    Assets            $HOME/.config/assets"
 echo "    Zsh setup         $HOME/.zshrc (symlink), $HOME/.oh-my-zsh, default shell → bash"
 echo "    Packages          all from packages-core.txt and packages-optional.txt except preserved"
 echo
 echo "  Preserved (not touched):"
-echo "    sddm  hyprland  uwsm  kitty  yay  pacman-contrib"
+echo "    sddm  hyprland  uwsm  kitty  yay  git  pacman-contrib"
 echo
 read -rp "  Proceed? [y/N] " confirm
 [[ "$confirm" =~ ^[Yy]$ ]] || { echo "Aborted."; exit 0; }
@@ -54,7 +54,7 @@ unlink_if_ours() {
 
 # ── Step 1: Config symlinks ───────────────────────────────────────────────────
 step "1/5  Removing $HOME/.config symlinks"
-for dir in hypr waybar kitty yazi swaync rofi fastfetch wlogout btop nvim; do
+for dir in hypr waybar kitty yazi swaync rofi fastfetch wlogout btop nvim spotify-launcher.conf; do
     unlink_if_ours "$HOME/.config/$dir"
 done
 
@@ -103,7 +103,7 @@ fi
 # ── Step 5: Packages ─────────────────────────────────────────────────────────
 step "5/5  Uninstalling packages"
 
-KEEP_PKGS=(sddm hyprland uwsm kitty yay pacman-contrib)
+KEEP_PKGS=(sddm hyprland uwsm kitty yay git pacman-contrib)  # git: required by yay
 
 to_remove=()
 while IFS= read -r line; do
@@ -139,7 +139,7 @@ fi
 echo
 echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo -e "${GREEN}  Done! System cleaned.${NC}"
-echo -e "  Still installed: ${CYAN}sddm  hyprland  uwsm  kitty  yay  pacman-contrib${NC}"
+echo -e "  Still installed: ${CYAN}sddm  hyprland  uwsm  kitty  yay  git  pacman-contrib${NC}"
 echo
 echo "  Install another DE, then remove Hyprland with:"
 echo -e "    ${CYAN}yay -Rns hyprland uwsm${NC}"

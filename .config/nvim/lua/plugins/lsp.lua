@@ -1,12 +1,42 @@
 -- plugins/lsp.lua
--- Full LSP stack:
---   mason              → installs LSP server binaries
---   mason-lspconfig    → bridges mason ↔ nvim-lspconfig
---   mason-tool-installer → auto-installs specific servers on startup
---   nvim-lspconfig     → configures each language client
+-- LSP stack, using the Neovim 0.11+ API (vim.lsp.config / vim.lsp.enable):
+--   mason                → installs server and formatter binaries (:Mason)
+--   mason-tool-installer → declares what mason must install on startup
+--   nvim-lspconfig       → ships default configs for each server (cmd,
+--                          filetypes, root markers) under lsp/<name>.lua
+--   vim.lsp.enable       → starts the servers listed below
+--
+-- The old require("lspconfig").<server>.setup{} framework is deprecated and
+-- printed a warning on every start.
+--
+-- To add a language: add its mason package to `tools`, its lspconfig name to
+-- `servers` (`:help lspconfig-all` lists them), and its parser in treesitter.lua.
+
+-- lspconfig names of the servers to start
+local servers = {
+  "pyright",                          -- Python
+  "bashls",                           -- Bash / sh
+  "clangd",                           -- C / C++
+  "rust_analyzer",                    -- Rust
+  "html",                             -- HTML
+  "cssls",                            -- CSS / SCSS / Less
+  "lua_ls",                           -- Lua (this Neovim config)
+  "dockerls",                         -- Dockerfile
+  "docker_compose_language_service",  -- docker-compose.yml / compose.yaml
+  "yamlls",                           -- YAML
+}
+
+-- mason package names (servers + formatters used by plugins/format.lua)
+local tools = {
+  "pyright", "bash-language-server", "clangd", "rust-analyzer",
+  "html-lsp", "css-lsp", "lua-language-server",
+  "dockerfile-language-server", "docker-compose-language-service", "yaml-language-server",
+  -- formatters
+  "ruff", "shfmt", "clang-format", "prettier",
+}
 
 return {
-  -- ── Mason: server package manager ──────────────────────────────────────────
+  -- ── Mason: package manager for servers and formatters ──────────────────────
   {
     "williamboman/mason.nvim",
     opts = {
@@ -14,77 +44,63 @@ return {
     },
   },
 
-  -- ── mason-lspconfig: name mapping between mason and lspconfig ───────────────
-  {
-    "williamboman/mason-lspconfig.nvim",
-    opts = {},
-  },
-
-  -- ── mason-tool-installer: declarative server auto-install ───────────────────
+  -- ── mason-tool-installer: declarative install of `tools` ───────────────────
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
+    dependencies = { "williamboman/mason.nvim" },
     opts = {
-      ensure_installed = {
-        "pyright",               -- Python
-        "r-languageserver",      -- R
-        "rust-analyzer",          -- Rust 
-        "lua-language-server",   -- Lua
-        "bash-language-server",  -- Bash / Shell
-        "clangd",                -- C / C++
-        "html-lsp",              -- HTML
-        "css-lsp",               -- CSS
-      },
-      auto_update  = false, -- don't silently update servers on every start
-      run_on_start = true,  -- install missing servers on first launch
+      ensure_installed = tools,
+      auto_update  = false, -- don't silently update tools on every start
+      run_on_start = true,  -- install missing tools on launch
     },
   },
 
-  -- ── nvim-lspconfig: configures each language client ─────────────────────────
+  -- ── mason-lspconfig: kept only for mason ↔ lspconfig name mapping ──────────
+  -- automatic_enable = false: servers are enabled explicitly below, so this
+  -- file is the single place that decides what runs.
+  {
+    "williamboman/mason-lspconfig.nvim",
+    opts = { automatic_enable = false },
+  },
+
+  -- ── nvim-lspconfig: default server configs + enabling ──────────────────────
   {
     "neovim/nvim-lspconfig",
     dependencies = {
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
-      "hrsh7th/cmp-nvim-lsp", -- needed here so capabilities include completion protocol
+      "hrsh7th/cmp-nvim-lsp", -- completion capabilities for nvim-cmp
     },
     config = function()
-      local lspconfig    = require("lspconfig")
-      -- cmp_nvim_lsp extends base capabilities with the completion items the LSP
-      -- server needs to send in order for nvim-cmp to receive and display them
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+      -- Applies to every server: tell servers that nvim-cmp can display
+      -- snippets, documentation, etc. in the completion menu
+      vim.lsp.config("*", {
+        capabilities = require("cmp_nvim_lsp").default_capabilities(),
+      })
 
-      -- Python — static type checker + completions
-      lspconfig.pyright.setup({ capabilities = capabilities })
-
-      -- Rust 
-      lspconfig.rust_analyzer.setup({ capabilities = capabilities })
-
-      -- R — language server from CRAN
-      lspconfig.r_language_server.setup({ capabilities = capabilities })
-
-      -- Lua — must know about the `vim` global when editing nvim config
-      lspconfig.lua_ls.setup({
-        capabilities = capabilities,
+      -- Lua: know about the `vim` global when editing the Neovim config
+      vim.lsp.config("lua_ls", {
         settings = {
           Lua = {
-            diagnostics  = { globals = { "vim" } },   -- suppress "undefined global vim"
-            workspace    = { checkThirdParty = false }, -- don't prompt about luassert etc.
-            telemetry    = { enable = false },
+            diagnostics = { globals = { "vim" } },     -- no "undefined global vim"
+            workspace   = { checkThirdParty = false },  -- don't prompt about luassert etc.
+            telemetry   = { enable = false },
           },
         },
       })
 
-      -- Bash / Shell scripts
-      lspconfig.bashls.setup({ capabilities = capabilities })
+      -- Compose files are plain "yaml" by default; the compose server only
+      -- attaches to "yaml.docker-compose" (yamlls keeps working on it too)
+      vim.filetype.add({
+        filename = {
+          ["compose.yaml"]        = "yaml.docker-compose",
+          ["compose.yml"]         = "yaml.docker-compose",
+          ["docker-compose.yaml"] = "yaml.docker-compose",
+          ["docker-compose.yml"]  = "yaml.docker-compose",
+        },
+      })
 
-      -- C / C++ via clangd
-      lspconfig.clangd.setup({ capabilities = capabilities })
-
-      -- HTML
-      lspconfig.html.setup({ capabilities = capabilities })
-
-      -- CSS / SCSS / Less
-      lspconfig.cssls.setup({ capabilities = capabilities })
+      vim.lsp.enable(servers)
     end,
   },
 }

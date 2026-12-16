@@ -6,3 +6,17 @@
 .current_wallpaper
 assets/icons/
 assets/themes/
+
+# Runtime theme state, written by .config/waybar/scripts/theme-switch.sh
+# (install.sh runs it once, so a fresh clone gets these files at install time)
+.config/hypr/theme.lua
+.config/hypr/hyprlock.conf
+.config/waybar/theme.css
+.config/kitty/theme.conf
+.config/rofi/colors.rasi
+.config/rofi/.wall_dir
+.config/fastfetch/config.jsonc
+.config/swaync/theme.css
+.config/swaync/style.css
+.config/wlogout/theme.css
+.config/yazi/theme.toml

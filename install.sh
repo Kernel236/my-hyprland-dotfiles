@@ -61,8 +61,8 @@ echo
 
 SKIP_PKGS=()
 $INSTALL_KITTY  || SKIP_PKGS+=(kitty yazi)
-$INSTALL_ZSH    || SKIP_PKGS+=(zsh zsh-autosuggestions zsh-completions zsh-syntax-highlighting zsh-theme-powerlevel10k-git)
-$INSTALL_NVIM   || SKIP_PKGS+=(neovim lazygit nodejs npm python-pip)
+$INSTALL_ZSH    || SKIP_PKGS+=(zsh zsh-autosuggestions zsh-completions zsh-syntax-highlighting zsh-theme-powerlevel10k-git fzf zoxide)
+$INSTALL_NVIM   || SKIP_PKGS+=(neovim lazygit ripgrep tree-sitter-cli nodejs npm python-pip)
 $INSTALL_EXTRAS || SKIP_PKGS+=(figlet cmatrix hunspell-it ttf-firacode-nerd ttf-cascadia-code-nerd ttf-cascadia-mono-nerd ttf-iosevka-nerd ttf-iosevkaterm-nerd ttf-fira-mono ttf-fira-sans cava easyeffects vim ex-vi-compat imv ncdu iotop vimix-cursors)
 
 # ── Step 1: Package check ─────────────────────────────────────────────────────
@@ -135,6 +135,8 @@ link "$DOTFILES/.config/fastfetch"  "$HOME/.config/fastfetch"
 link "$DOTFILES/.config/wlogout"    "$HOME/.config/wlogout"
 link "$DOTFILES/.config/btop"       "$HOME/.config/btop"
 if $INSTALL_NVIM;  then link "$DOTFILES/.config/nvim"  "$HOME/.config/nvim";  fi
+# Spotify (spotify-launcher) as a native Wayland app; harmless if Spotify is not installed
+link "$DOTFILES/.config/spotify-launcher.conf" "$HOME/.config/spotify-launcher.conf"
 
 # ── Step 3: Zsh + Oh My Zsh ──────────────────────────────────────────────────
 if $INSTALL_ZSH; then
@@ -165,8 +167,8 @@ if $INSTALL_ZSH; then
 
     echo
     warn "First zsh launch will run 'p10k configure' to set up the prompt."
-    warn "zsh-autosuggestions and zsh-syntax-highlighting must be available"
-    warn "as oh-my-zsh plugins — see README if they are missing."
+    info "Oh My Zsh plugins enabled in .zshrc: git, sudo, extract, colored-man-pages, docker, docker-compose"
+    info "zsh-autosuggestions and zsh-syntax-highlighting come from the system packages."
 
 else
     info "Skipping Zsh setup."

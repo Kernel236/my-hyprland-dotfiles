@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# rofi-launcher — aggiorna il background con un wallpaper random, poi lancia rofi.
-# Passa tutti gli argomenti a rofi invariati, quindi sostituisce completamente
-# il binario rofi nei keybind senza cambiare la logica di nessuna chiamata.
+# rofi-launcher — updates the background with a random wallpaper, then launches rofi.
+# Passes all arguments to rofi unchanged, so it fully replaces
+# the rofi binary in keybinds without changing the logic of any call.
 
-WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/sfondi")
+WALL_DIR=$(cat "$HOME/.config/rofi/.wall_dir" 2>/dev/null || echo "$HOME/.config/assets/backgrounds/whitehat")
 CURRENT_LINK="$HOME/.config/rofi/.current_wallpaper"
 
 target=$(find "$WALL_DIR" -maxdepth 1 -type f \

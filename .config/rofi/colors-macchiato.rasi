@@ -1,15 +1,15 @@
 /* colors-macchiato.rasi — Catppuccin Macchiato
- * Palette identica a ~/.config/waybar/theme.css → coerenza visiva totale.
+ * Identical palette to ~/.config/waybar/theme.css → full visual consistency.
  * Swap: ln -sf colors-macchiato.rasi ~/.config/rofi/colors.rasi
  */
 
 * {
     /* ── Base (= waybar base/mantle/surface0/surface1) ── */
-    /* Alpha: finestra 80%, inputbar/selezione 88% → blur Hyprland visibile */
-    bg          : #24273acc;   /* base     80% — lascia passare il blur       */
-    bg-alt      : #1e2030e0;   /* mantle   88% — inputbar leggibile           */
-    bg-selected : #363a4fe0;   /* surface0 88% — voce selezionata leggibile   */
-    surface     : #494d64;     /* surface1 100% — usato solo per bordi        */
+    /* Alpha: window 80%, inputbar/selection 88% → Hyprland blur visible */
+    bg          : #24273acc;   /* base     80% — lets the blur show through   */
+    bg-alt      : #1e2030e0;   /* mantle   88% — readable inputbar            */
+    bg-selected : #363a4fe0;   /* surface0 88% — readable selected entry      */
+    surface     : #494d64;     /* surface1 100% — used for borders only       */
 
     /* ── Foreground (= waybar text/subtext/overlay) ── */
     fg          : #cad3f5;   /* text     = waybar @text-fg   */

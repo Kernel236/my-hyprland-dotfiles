@@ -1,9 +1,10 @@
 /* ─────────────────────────────────────────────────────────
-   Power — backlight + battery
+   Power + audio — battery, volume
    ───────────────────────────────────────────────────────── */
 
-#backlight       { color: @yellow; }
-#backlight:hover { background: @pill-bg-hover; }
+#wireplumber        { color: @sapphire; }
+#wireplumber:hover  { background: @pill-bg-hover; }
+#wireplumber.muted  { color: @accent-critical; }
 
 #battery                    { color: @green; }
 #battery.charging,

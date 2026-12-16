@@ -1,7 +1,10 @@
-/* wlogout — Catppuccin Macchiato
- * border: 2px solid transparent → mantiene il box model GTK intatto
- * ma non mostra mai nessun bordo visibile.
+/* wlogout — colors come from theme.css (symlink to themes/<theme>.css,
+ * switched by waybar/scripts/theme-switch.sh)
+ * border: 2px solid transparent → keeps the GTK box model intact
+ * but never shows a visible border.
  */
+
+@import url("theme.css");
 
 * {
     font-family: "JetBrainsMono Nerd Font", monospace;
@@ -10,8 +13,8 @@
 }
 
 window {
-    background-color: rgba(36, 39, 58, 0.88);
-    color: #cad3f5;
+    background-color: @wl-bg;
+    color: @wl-fg;
 }
 
 button {
@@ -21,7 +24,7 @@ button {
     background-color:    transparent;
     border:              2px solid transparent;
     border-radius:       16px;
-    color:               #a5adcb;
+    color:               @wl-dim;
     margin:              12px;
     transition:          background-color 0.2s ease,
                          background-size 0.2s ease,
@@ -32,9 +35,9 @@ button {
 
 button:hover,
 button:focus {
-    background-color: rgba(54, 58, 79, 0.85);
+    background-color: @wl-hover;
     background-size:  40%;
-    color:            #cad3f5;
+    color:            @wl-fg;
     margin:           4px;
     outline:          none;
     border-color:     transparent;
@@ -44,7 +47,7 @@ button span {
     font-size: 0pt;
 }
 
-/* ---- Voci: icone default wlogout ---- */
+/* ---- Entries: default wlogout icons ---- */
 #lock {
     background-image: image(url("./icons/default/lock.png"));
 }

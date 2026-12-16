@@ -12,11 +12,16 @@ zsh-autosuggestions
 zsh-completions
 zsh-syntax-highlighting
 zsh-theme-powerlevel10k-git
+fzf
+zoxide
 
 # neovim — text editor with lazy.nvim, LSP, Treesitter
-# LSP runtime deps: nodejs+npm (bash/html/css/pyright), python-pip (Mason fallback)
+# LSP runtime deps: nodejs+npm (bash/html/css/pyright/docker/yaml/prettier), python-pip (Mason fallback)
+# tree-sitter-cli builds treesitter parsers, ripgrep powers Telescope live grep
 neovim
 lazygit
+ripgrep
+tree-sitter-cli
 nodejs
 npm
 python-pip

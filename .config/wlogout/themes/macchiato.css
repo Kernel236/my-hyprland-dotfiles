@@ -1,0 +1,5 @@
+/* wlogout colors — Catppuccin Macchiato (imported by style.css via theme.css) */
+@define-color wl-bg     rgba(36, 39, 58, 0.88);   /* base, 88% */
+@define-color wl-fg     #cad3f5;                  /* text */
+@define-color wl-dim    #a5adcb;                  /* subtext0 */
+@define-color wl-hover  rgba(54, 58, 79, 0.85);   /* surface0, 85% */

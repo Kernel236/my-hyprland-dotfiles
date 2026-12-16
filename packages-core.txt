@@ -3,7 +3,7 @@
 # Assumes a base Arch install (base, linux, grub, networkmanager, sudo already present).
 # Hardware-specific packages (intel-ucode, intel-media-driver) not included — install as needed.
 # Optional components (Kitty, Zsh, Neovim) are in packages-optional.txt.
-# For hacking tools see packages-blackarch.txt.
+# BlackArch repo (optional): see the README for the official setup link.
 
 # Uwsm needs to be set up as per Arch wiki documentation.
 
@@ -57,6 +57,13 @@ noto-fonts-emoji
 
 # utils
 cliphist
+wl-clipboard
+libnotify
+playerctl
+lm_sensors
+jq
+fastfetch
+btop
 gvfs
 gvfs-mtp
 7zip

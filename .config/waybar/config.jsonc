@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════
-// Waybar config — redesign 2026-04-28
-// Spec: ~/docs/superpowers/specs/2026-04-27-waybar-redesign-design.md
-// Plan: ~/docs/superpowers/plans/2026-04-28-waybar-redesign-plan.md
+// Waybar config. Styles: style.css + modules/*.css, colors: themes/*.css
+// (theme.css is the symlink switched by scripts/theme-switch.sh).
+// Brightness and mic live in the swaync control center, not in the bar.
 // ═══════════════════════════════════════════════════════════════════════
 {
   "layer": "top",
@@ -9,11 +9,11 @@
   "mode": "dock",
   "exclusive": true,
   "passthrough": false,
-  "gtk-layer-shell": true,
   "height": 0,
   "spacing": 3,
   "fixed-center": true,
   "ipc": true,
+  "reload_style_on_change": true,   // editing a .css file reloads the bar
   "margin-top": 3,
   "margin-left": 8,
   "margin-right": 8,
@@ -33,6 +33,7 @@
     "custom/active-ip",
     "tray",
     "privacy",
+    "wireplumber",
     "battery",
     "custom/weather",
     "clock"
@@ -53,8 +54,8 @@
     "sort-by-number": true,
     "show-special": true,
     "on-click": "activate",
-    "on-scroll-up": "hyprctl dispatch workspace e+1",
-    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
     "format": "{name} {windows}",
     "format-window-separator": " ",
     "window-rewrite-default": "",
@@ -133,7 +134,7 @@
     "on-click": "swaync-client -t -sw",
     "on-click-right": "swaync-client -d -sw",
     "return-type": "json",
-    "tooltip-format": "Notifiche: {}\nLeft: apri · Right: DND",
+    "tooltip-format": "Notifications: {}\nLeft: open · Right: DND",
     "escape": true
   },
 
@@ -151,11 +152,12 @@
       "mode-mon-col": 3,
       "on-scroll": 1,
       "on-click-right": "mode",
+      // No hardcoded colors: the tooltip text color comes from the active
+      // theme's CSS, so the calendar fits both macchiato and matrix.
       "format": {
-        "months":   "<span color='#c6a0f6'><b>{}</b></span>",
-        "weekdays": "<span color='#a5adcb'><b>{}</b></span>",
-        "today":    "<span color='#f5bde6'><b>{}</b></span>",
-        "days":     "<span color='#cad3f5'>{}</span>"
+        "months":   "<b>{}</b>",
+        "weekdays": "<b>{}</b>",
+        "today":    "<b><u>{}</u></b>"
       }
     }
   },
@@ -214,15 +216,20 @@
     "on-click": "~/.config/waybar/scripts/theme-switch.sh matrix"
   },
 
-  // ─── POWER ────────────────────────────────────────────────────────────
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "{icon} {percent}%",
-    "format-icons": ["", "", "", "", ""],
-    "on-scroll-up": "brightnessctl set +5%",
-    "on-scroll-down": "brightnessctl set 5%-",
-    "tooltip-format": "Brightness: {percent}%"
+  // ─── AUDIO ────────────────────────────────────────────────────────────
+  // Output volume of the default sink. Scroll changes it, right click mutes,
+  // left click opens the swaync control center (sliders, mic, media).
+  "wireplumber": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": ["󰕿", "󰖀", "󰕾"],
+    "scroll-step": 5,
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{node_name}: {volume}%\nScroll: volume · Left: control center · Right: mute"
   },
+
+  // ─── POWER ────────────────────────────────────────────────────────────
 
   "battery": {
     "states": { "good": 95, "warning": 30, "critical": 20 },
@@ -234,7 +241,7 @@
     "tooltip-format": "{capacity}% ({timeTo})"
   },
 
-  // ─── STATUS (visibili solo se rilevanti) ──────────────────────────────
+  // ─── STATUS (visible only when relevant) ──────────────────────────────
   "privacy": {
     "icon-size": 14,
     "transition-duration": 250,
@@ -245,13 +252,6 @@
     ]
   },
 
-  "custom/vpn": {
-    "format": "{}",
-    "exec": "~/.config/waybar/scripts/vpn-status.sh",
-    "interval": 10,
-    "tooltip": false,
-    "hide-empty-text": true
-  },
 
   "custom/active-ip": {
     "exec": "~/.config/waybar/scripts/active-ip.sh",
@@ -267,7 +267,7 @@
     "on-click": "~/.config/waybar/scripts/idle-toggle.sh",
     "signal": 8,
     "tooltip": true,
-    "tooltip-format": "Idle inhibitor — ☕ attivo (schermo non si blocca) · 󰒲 disattivo"
+    "tooltip-format": "Idle inhibitor — ☕ active (screen does not lock) · 󰒲 inactive"
   },
 
   "custom/weather": {

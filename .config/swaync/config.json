@@ -66,7 +66,7 @@
     "buttons-grid": {
       "buttons-per-row": 4,
       "actions": [
-        { "label": "󰐥", "command": "wlogout -p layer-shell -C /home/kernel_x23_6/.config/wlogout/style.css -l /home/kernel_x23_6/.config/wlogout/layout -b 5" },
+        { "label": "󰐥", "command": "wlogout -p layer-shell -b 5" },
         { "label": "󰌾", "command": "hyprlock" },
         { "label": "󰕾", "command": "pamixer -t" },
         { "label": "󰍬", "command": "pamixer --default-source -t" },

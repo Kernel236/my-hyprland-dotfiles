@@ -33,8 +33,9 @@ map("v", "<", "<gv", { desc = "Indent left and reselect" })
 map("v", ">", ">gv", { desc = "Indent right and reselect" })
 
 -- ── NvimTree ──────────────────────────────────────────────────────────────────
+-- To jump into an open tree use window navigation (<C-h>); a separate
+-- <leader>tf mapping made <leader>t wait for a second key.
 map("n", "<leader>t",  "<cmd>NvimTreeToggle<cr>",   { desc = "Toggle file tree" })
-map("n", "<leader>tf", "<cmd>NvimTreeFocus<cr>",    { desc = "Focus file tree" })
 
 -- ── Telescope ─────────────────────────────────────────────────────────────────
 map("n", "<leader>ff", "<cmd>Telescope find_files<cr>",  { desc = "Find files" })
@@ -48,13 +49,14 @@ map("n", "<leader>fh", "<cmd>Telescope help_tags<cr>",   { desc = "Help tags" })
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
     local opts = { buffer = ev.buf }
+    -- Neovim 0.11+ already maps, in every LSP buffer:
+    --   grr references · grn rename · gra code action · gri implementation
+    --   grt type definition · gO document symbols · K hover · [d / ]d diagnostics
+    -- So only definition and the leader aliases are added here (a custom `gr`
+    -- would make all the gr* defaults wait for a timeout).
     map("n", "gd",         vim.lsp.buf.definition,   vim.tbl_extend("force", opts, { desc = "Go to definition" }))
-    map("n", "gr",         vim.lsp.buf.references,   vim.tbl_extend("force", opts, { desc = "Go to references" }))
-    map("n", "K",          vim.lsp.buf.hover,         vim.tbl_extend("force", opts, { desc = "Hover docs" }))
     map("n", "<leader>ca", vim.lsp.buf.code_action,  vim.tbl_extend("force", opts, { desc = "Code action" }))
     map("n", "<leader>rn", vim.lsp.buf.rename,        vim.tbl_extend("force", opts, { desc = "Rename symbol" }))
-    map("n", "[d",         vim.diagnostic.goto_prev,  vim.tbl_extend("force", opts, { desc = "Previous diagnostic" }))
-    map("n", "]d",         vim.diagnostic.goto_next,  vim.tbl_extend("force", opts, { desc = "Next diagnostic" }))
     map("n", "<leader>e",  vim.diagnostic.open_float, vim.tbl_extend("force", opts, { desc = "Show diagnostic float" }))
   end,
 })

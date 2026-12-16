@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 # Fetch current weather from wttr.in, cache 30min in /tmp/waybar-weather.json.
 # Outputs JSON for waybar custom module.
+#
+# City: set WAYBAR_WEATHER_CITY in ~/.config/uwsm/env (outside the repo, so
+# your location is not published), e.g.  export WAYBAR_WEATHER_CITY=Rome
+# Waybar runs as a systemd unit and gets that variable from the uwsm session.
+# Unset: wttr.in guesses the location from your IP.
 
 set -euo pipefail
 
-CITY="${WAYBAR_WEATHER_CITY:-London}"
+CITY="${WAYBAR_WEATHER_CITY:-}"
 CACHE=/tmp/waybar-weather.json
 TTL=1800
 
@@ -36,9 +41,9 @@ case "$ICON_CODE" in
 esac
 
 TOOLTIP=$(echo "$RESP" | jq -r --arg city "$CITY" '
-  ($city | ascii_upcase) as $c |
+  (if $city == "" then .nearest_area[0].areaName[0].value else $city end | ascii_upcase) as $c |
   "<b>" + $c + "</b>\n" +
-  (.current_condition[0] | "Ora: \(.temp_C)° \(.weatherDesc[0].value)\nFeel: \(.FeelsLikeC)° · Umid: \(.humidity)%") + "\n\n" +
+  (.current_condition[0] | "Now: \(.temp_C)° \(.weatherDesc[0].value)\nFeel: \(.FeelsLikeC)° · Humidity: \(.humidity)%") + "\n\n" +
   (.weather[0:3] | map("• \(.date): \(.maxtempC)°/\(.mintempC)° \(.hourly[4].weatherDesc[0].value)") | join("\n"))
 ')
 
