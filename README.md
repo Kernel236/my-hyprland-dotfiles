@@ -6,9 +6,9 @@
 
 Hyprland rice for Arch Linux with a dual-theme system: **Catppuccin Macchiato** for daily use and **red-on-black** for when the mood calls for it. Theme switching is live with one click in the bar or a keyboard shortcut, and every component updates without restarting anything.
 
-The goal is a Hyprland setup that is ready for daily use out of a fresh Arch install. The architecture is modular without becoming overly complex: no config overrides, no duplicate files, and no need to rebuild everything just to customize it. 
-It sits between a minimal base dotfile and a fully-featured rice like the most popular ones. Almost every config file includes inline comments pulled from the official documentation, so experimenting with options is quick and low-friction.
-The aim is not just to look polished, but to stay practical, readable, and easy to extend.
+The goal is a Hyprland setup you can use every day right after a fresh Arch install. It is modular but stays simple: no config overrides, no duplicate files, and nothing to rebuild when you customize it.
+It sits between a minimal dotfile and the big, fully featured rices. Almost every config file has inline comments taken from the official documentation, so you can try options without digging through the wiki.
+It is meant to be practical and easy to read and extend, as well as good looking.
 
 ---
 
@@ -66,8 +66,8 @@ Full workflow demo on r/unixporn: [My first Hyprland full dual setup, no preconf
 | File manager | yazi |
 
 **Font:** JetBrainsMono Nerd Font  
-**Icons:** Tela-circle-dracula — `yay -S tela-circle-icon-theme-dracula-git`  
-**GTK theme:** Catppuccin Mocha (closest GTK build to Macchiato) — `yay -S catppuccin-gtk-theme-mocha`
+**Icons:** Tela-circle-dracula, `yay -S tela-circle-icon-theme-dracula-git`  
+**GTK theme:** Catppuccin Mocha (closest GTK build to Macchiato), `yay -S catppuccin-gtk-theme-mocha`
 
 ---
 
@@ -192,8 +192,8 @@ To add or remove a language, edit the `servers` and `tools` lists in `lua/plugin
 
 Wallpapers are split by theme in `assets/backgrounds/`:
 
-- `whitehat/` — used with macchiato (anime, landscapes, Studio Ghibli)
-- `blackhat/` — used with matrix (dark Arch, Uchiha, BlackArch)
+- `whitehat/`: used with macchiato (anime, landscapes, Studio Ghibli)
+- `blackhat/`: used with matrix (dark Arch, Uchiha, BlackArch)
 
 The wallpaper picker (`Super + Shift + W`) opens a Rofi gallery. A random wallpaper from the active theme folder is also set automatically on login.
 
